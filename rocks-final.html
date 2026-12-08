@@ -1,0 +1,2881 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1410">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNjI2MmUiLz48cmVjdCB4PSIyMCIgeT0iOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iI2UwNDgyZiIvPjxyZWN0IHg9IjI0IiB5PSIyMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzFkMmIzYSIvPjxyZWN0IHg9IjMxIiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIwIiBmaWxsPSIjZmZmIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNjI2MmUiLz48cmVjdCB4PSIyMCIgeT0iOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iI2UwNDgyZiIvPjxyZWN0IHg9IjI0IiB5PSIyMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzFkMmIzYSIvPjxyZWN0IHg9IjMxIiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIwIiBmaWxsPSIjZmZmIi8+PC9zdmc+">
+<title>تفادي الصخور</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700&display=swap">
+<style>
+:root { color-scheme: dark; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+[hidden] { display: none !important; }
+@media (min-width: 900px) {
+  body { font-size: 19px; }
+  .screen { max-width: 820px; margin-inline: auto; width: 100%; }
+  .btn { font-size: 1.35rem; padding: 18px 28px; }
+  .btn.small { font-size: 1.05rem; padding: 12px 18px; }
+  #screenMenu .menu-row { grid-template-columns: repeat(3, 1fr); }
+  #frame { box-shadow: 0 0 0 3px var(--sand-dark), 0 18px 60px rgba(0,0,0,.45); }
+  .hud .stat b { font-size: 1.8rem; }
+  .pad { min-height: 90px; font-size: 2rem; }
+  .kbhint { display: block; }
+}
+.kbhint { display: none; text-align: center; color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+</style>
+<style>
+/* Layout: screens in one column (menu, shop, leaderboard, achievements, tutorial, game). Dusk-desert look, committed dark. Gold is the one loud color. */
+:root {
+  --ink: #1b1410;
+  --paper: #fff3df;
+  --muted: #bfa98c;
+  --sand: #d9a566;
+  --sand-dark: #b8803f;
+  --asphalt: #26262e;
+  --rust: #e0482f;
+  --gold: #f2b705;
+  --panel: #2a1f18;
+  --panel-2: #3a2b20;
+  --line: #4a3626;
+  --font-display: "Lalezar", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+* { -webkit-tap-highlight-color: transparent; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.screen { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.coin { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--gold); box-shadow: inset 0 0 0 .14em #fbe08a, 0 .08em 0 #a97c00; flex: none; }
+
+/* buttons */
+.btn {
+  appearance: none; border: 0; cursor: pointer;
+  background: var(--rust); color: #fff;
+  font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2;
+  padding: 10px 30px; border-radius: 10px;
+  box-shadow: 0 4px 0 #8f2a19;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f2a19; }
+.btn.alt { background: var(--panel-2); color: var(--paper); box-shadow: 0 4px 0 #120d09; }
+.btn.alt:active { box-shadow: 0 1px 0 #120d09; }
+.btn.small { font-size: 1.05rem; padding: 6px 16px; border-radius: 8px; box-shadow: 0 3px 0 #120d09; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wallet {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--panel); border-radius: 999px; padding: 6px 16px;
+  font-family: var(--font-display); font-size: 1.3rem; color: var(--gold);
+  font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 2px var(--line);
+}
+
+/* menu */
+#screenMenu { align-items: center; justify-content: safe center; text-align: center; gap: 12px; overflow-y: auto; }
+#screenMenu h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 3.2rem; line-height: 1; text-wrap: balance; text-shadow: 0 4px 0 #6b2a18; }
+.tag { margin: 0; color: var(--muted); }
+.stage-prev { border-radius: 14px; box-shadow: 0 0 0 2px var(--sand-dark); display: block; flex: none; }
+.carrow { display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; }
+.carrow .btn { padding: 14px 12px; }
+.carname { font-family: var(--font-display); font-size: 1.2rem; color: var(--sand); margin: -4px 0 0; }
+.menu-actions { display: flex; flex-direction: column; gap: 12px; width: min(280px, 100%); }
+.menu-actions .btn { width: 100%; }
+.menu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.menu-row .btn { padding-inline: 8px; }
+.menu-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.menu-row2 .btn { padding-inline: 8px; }
+.bestline { margin: 0; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+/* shared header for sub screens */
+.shop-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.shop-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; line-height: 1; }
+.tabs { display: flex; gap: 8px; }
+.tab {
+  flex: 1; appearance: none; border: 0; cursor: pointer;
+  background: var(--panel); color: var(--muted);
+  font-family: var(--font-display); font-size: 1.1rem;
+  padding: 8px 0; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--line);
+}
+.tab[aria-pressed="true"] { background: var(--sand); color: var(--ink); box-shadow: none; }
+.shop-body { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 10px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--panel); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: inset 0 0 0 2px var(--line); min-width: 0; text-align: center; }
+.card.sel { box-shadow: inset 0 0 0 2px var(--gold); }
+.card b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
+.card small { color: var(--muted); font-size: .8rem; line-height: 1.4; min-height: 3.4em; }
+.card canvas { border-radius: 10px; display: block; }
+.buy { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 6px; }
+.buy.poor { opacity: .55; }
+.buy.done { background: transparent; color: var(--gold); box-shadow: none; cursor: default; }
+.ups { display: flex; flex-direction: column; gap: 12px; }
+.up { background: var(--panel); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; box-shadow: inset 0 0 0 2px var(--line); }
+.up-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.up-info b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; }
+.up-info span { color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.pips { display: flex; gap: 5px; margin-top: 2px; }
+.pip { width: 18px; height: 7px; border-radius: 4px; background: var(--line); }
+.pip.on { background: var(--gold); }
+.up .buy { width: auto; min-width: 92px; flex: none; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper); color: var(--ink); font-weight: 700;
+  padding: 10px 18px; border-radius: 999px; z-index: 60; max-width: 90vw; text-align: center;
+}
+
+/* achievements and leaderboard lists */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 12px; background: var(--panel); border-radius: 12px; padding: 10px 12px; box-shadow: inset 0 0 0 2px var(--line); min-width: 0; }
+.row.me { box-shadow: inset 0 0 0 2px var(--gold); }
+.rank { font-family: var(--font-display); font-size: 1.3rem; width: 2ch; text-align: center; color: var(--sand); flex: none; font-variant-numeric: tabular-nums; }
+.rname { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.rval { font-family: var(--font-display); color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ach-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ach-info b { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; line-height: 1.1; }
+.ach-info span { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.row.done { opacity: .6; }
+.mark { width: 28px; height: 28px; border-radius: 50%; background: var(--line); color: var(--muted); display: grid; place-items: center; flex: none; font-weight: 700; }
+.row.done .mark { background: var(--gold); color: var(--ink); }
+.namebox { display: flex; gap: 8px; }
+.namebox input {
+  flex: 1; min-width: 0; background: var(--panel); color: var(--paper); border: 0; border-radius: 10px;
+  padding: 10px 12px; font: inherit; box-shadow: inset 0 0 0 2px var(--line);
+  user-select: text; -webkit-user-select: text;
+}
+.status { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; text-align: center; min-height: 1.4em; }
+
+/* tutorial */
+#screenTut { align-items: center; justify-content: safe center; overflow-y: auto; }
+.tut-card { width: min(340px, 100%); background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; box-shadow: inset 0 0 0 2px var(--line); }
+.tut-step { margin: 0; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.tut-card h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; line-height: 1.1; text-wrap: balance; }
+.tut-art { width: 240px; max-width: 100%; aspect-ratio: 2 / 1; border-radius: 12px; box-shadow: 0 0 0 2px var(--sand-dark); display: block; }
+.tut-card p.tut-text { margin: 0; line-height: 1.7; min-height: 5.1em; }
+.dots { display: flex; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.dot.on { background: var(--gold); }
+.tut-actions { display: flex; gap: 10px; width: 100%; }
+.tut-actions .btn { flex: 1; padding-inline: 10px; }
+.skip { appearance: none; border: 0; background: none; color: var(--muted); font-family: var(--font-body); font-size: .95rem; cursor: pointer; text-decoration: underline; padding: 4px 8px; }
+
+/* game */
+.hud { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.stats { display: flex; gap: 16px; font-variant-numeric: tabular-nums; }
+.stat { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.stat small { font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+.stat b { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; color: var(--gold); }
+.stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#frame { position: relative; border-radius: 14px; overflow: hidden; background: var(--asphalt); box-shadow: 0 0 0 2px var(--sand-dark); }
+#game { display: block; width: 100%; height: 100%; touch-action: none; }
+.powers { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+.chip { background: rgba(27, 20, 16, .78); color: var(--paper); font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 2px var(--c, var(--gold)); }
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 24px; text-align: center;
+  background: rgba(27, 20, 16, .82);
+}
+.overlay h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 2.3rem; line-height: 1.1; text-wrap: balance; }
+.overlay p { margin: 0; max-width: 26ch; line-height: 1.6; }
+.overlay .big { font-family: var(--font-display); font-size: 2.6rem; color: var(--gold); line-height: 1; display: inline-flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.overlay .btn { width: min(220px, 100%); }
+.ov-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.overlay .ov-row .btn { width: auto; }
+.pads { display: flex; gap: 12px; direction: ltr; }
+.pad {
+  flex: 1; appearance: none; border: 0; cursor: pointer;
+  background: var(--panel); color: var(--paper);
+  height: 56px; border-radius: 12px; font-size: 1.8rem; line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.pad:active { background: var(--panel-2); }
+
+/* واجهة القائمة: شريط سفلي، شريط مستوى، حركة */
+.ndot { position: absolute; top: 2px; inset-inline-end: 18%; width: 10px; height: 10px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 2px var(--panel); }
+.lvbar { width: min(220px, 70%); height: 6px; border-radius: 4px; background: var(--line); overflow: hidden; margin: -6px 0 0; flex: none; }
+.lvbar i { display: block; height: 100%; width: 2%; background: var(--gold); border-radius: 4px; transition: width .4s; }
+@keyframes scrIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.screen:not([hidden]) { animation: scrIn .22s ease-out; }
+@keyframes mdlIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.mdl { animation: mdlIn .16s ease-out; }
+.mdl-x { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); inset-inline-end: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--panel-2); color: var(--paper); font-size: 1.3rem; line-height: 1; cursor: pointer; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .screen:not([hidden]), .mdl { animation: none; } }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(280px, 100%); }
+.menu-grid .btn { position: relative; width: 100%; padding-inline: 8px; }
+#shopBtn, #moreBtn { grid-column: 1 / -1; }
+.menu-grid .ndot { position: absolute; top: 6px; inset-inline-end: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 2px var(--panel-2); }
+.oh-r .pads { width: 68%; margin-left: auto; }
+.oh-l .pads { width: 68%; margin-right: auto; }
+.calm *, .calm *::before { animation: none !important; transition: none !important; }
+</style>
+</head>
+<body>
+<div dir="rtl" style="display:contents">
+
+  <!-- القائمة الرئيسية -->
+  <section class="screen" id="screenMenu">
+    <h1>تفادي الصخور</h1>
+    <p class="tag">انتبه من الحواف، لو خبطتها تنتهي الجولة</p>
+    <div class="carrow"><button class="btn alt small" id="skinPrev" type="button" aria-label="السكن السابق">◀</button><canvas id="menuCar" class="stage-prev"></canvas><button class="btn alt small" id="skinNext" type="button" aria-label="السكن التالي">▶</button></div>
+    <p class="carname" id="menuCarName"></p>
+    <p class="bestline" id="menuLevel"></p>
+    <div class="lvbar"><i id="lvFill"></i></div>
+    <p class="bestline" id="menuEvent"></p>
+    <div id="custHidden" hidden><button class="btn alt small" id="colorBtn" type="button">🎨 ألوان السيارة</button><button class="btn alt small" id="driverBtn" type="button">السائق والملصقات</button><button class="btn alt small" id="workshopBtn" type="button">ورشة المركبة</button><button class="btn alt small" id="albumBtn" type="button">ألبوم اللقطات</button><button class="btn alt small" id="galleryBtn" type="button">معرض السيارات</button></div>
+    <div class="wallet"><i class="coin"></i><span class="walletVal">0</span></div>
+    <div class="menu-actions">
+      <button class="btn" id="playBtn" type="button">▶ العب</button>
+      <div class="menu-row2"><button class="btn alt small" id="envBtn" type="button">🌤 البيئة</button><button class="btn alt small" id="acctBtn" type="button">👤 الحساب</button></div>
+    </div>
+    <div class="menu-grid">
+      <button class="btn alt" id="shopBtn" type="button">🛒 المتجر<b class="ndot" id="shopDot" hidden></b></button>
+      <button class="btn alt" id="custBtn" type="button">🎨 تخصيص</button>
+      <button class="btn alt" id="wheelBtn" type="button">🎡 العجلة<b class="ndot" id="wheelDot" hidden></b></button>
+      <button class="btn alt" id="lbBtn" type="button">🏆 الترتيب</button>
+      <button class="btn alt" id="achBtn" type="button">🏅 الإنجازات</button>
+      <button class="btn alt" id="moreBtn" type="button">⋯ المزيد</button>
+    </div>
+    <p class="bestline">أفضل مسافة: <span id="menuBest">0</span> متر</p>
+    <p class="kbhint">على الكمبيوتر: الأسهم ◀ ▶ للتحرك</p>
+    <div id="moreHidden" hidden><button id="howBtn" type="button">كيف تلعب</button><button id="settingsBtn" type="button">الإعدادات</button><button id="histBtn" type="button">أفضل جولاتك</button><button id="aboutBtn" type="button">عن اللعبة</button><button id="themeBtn" type="button">ألوان القائمة</button></div>
+  </section>
+
+  <!-- المتجر -->
+  <section class="screen" id="screenShop" hidden>
+    <div class="shop-head">
+      <button class="btn alt small" id="backBtn" type="button">رجوع</button>
+      <h2>المتجر</h2>
+      <div class="wallet"><i class="coin"></i><span class="walletVal">0</span></div>
+    </div>
+    <div class="tabs">
+      <button class="tab" id="tabSkins" type="button" aria-pressed="true">🎨 السكنات</button>
+      <button class="tab" id="tabVeh" type="button" aria-pressed="false">🚗 المركبات</button>
+      <button class="tab" id="tabUps" type="button" aria-pressed="false">⬆️ الترقيات</button>
+      <button class="tab" id="tabStore" type="button" aria-pressed="false" hidden>🛍️ العروض</button>
+    </div>
+    <div class="shop-body" id="shopBody"></div>
+  </section>
+
+  <!-- الترتيب -->
+  <section class="screen" id="screenLb" hidden>
+    <div class="shop-head">
+      <button class="btn alt small lbBack" type="button">رجوع</button>
+      <h2>الترتيب</h2>
+      <div class="wallet"><i class="coin"></i><span class="walletVal">0</span></div>
+    </div>
+    <div class="namebox">
+      <input id="lbName" type="text" maxlength="14" placeholder="اسمك في الترتيب" autocomplete="off" aria-label="اسمك في الترتيب">
+      <button class="btn small" id="lbSave" type="button">حفظ</button>
+    </div>
+    <p class="status" id="lbStatus"></p>
+    <div class="shop-body"><div class="list" id="lbList"></div></div>
+  </section>
+
+  <!-- الإنجازات -->
+  <section class="screen" id="screenAch" hidden>
+    <div class="shop-head">
+      <button class="btn alt small lbBack" type="button">رجوع</button>
+      <h2>الإنجازات</h2>
+      <div class="wallet"><span id="achCount"></span></div>
+    </div>
+    <div class="shop-body"><div class="list" id="achList"></div></div>
+  </section>
+
+  <!-- التيتوريال -->
+  <section class="screen" id="screenTut" hidden>
+    <div class="tut-card">
+      <p class="tut-step" id="tutStep"></p>
+      <h2 id="tutTitle"></h2>
+      <canvas class="tut-art" id="tutArt"></canvas>
+      <p class="tut-text" id="tutText"></p>
+      <div class="dots" id="tutDots"></div>
+      <div class="tut-actions">
+        <button class="btn alt" id="tutPrev" type="button">السابق</button>
+        <button class="btn" id="tutNext" type="button">التالي</button>
+      </div>
+      <button class="skip" id="tutSkip" type="button">تخطي</button>
+    </div>
+  </section>
+
+  <!-- اللعبة -->
+  <section class="screen" id="screenGame" hidden>
+    <div class="hud">
+      <button class="btn alt small" id="pauseBtn" type="button">إيقاف</button>
+      <div class="stats">
+        <div class="stat"><small>المسافة</small><b id="score">0</b></div>
+        <div class="stat"><small>الذهب</small><b id="gold">0</b></div>
+        <div class="stat"><small>الأعمار</small><b id="shields">0</b></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div id="frame">
+        <canvas id="game"></canvas>
+        <div class="powers" id="powers"></div>
+        <div class="overlay" id="pauseOv" hidden>
+          <h2>إيقاف مؤقت</h2>
+          <button class="btn" id="resumeBtn" type="button">كمّل</button>
+          <button class="btn alt" id="snapBtn" type="button">📷 لقطة</button>
+          <button class="btn alt muteBtn" type="button"></button>
+          <button class="btn alt" id="pauseMenuBtn" type="button">القائمة</button>
+        </div>
+        <div class="overlay" id="reviveOv" hidden>
+          <h2>سقطت!</h2>
+          <p id="reviveText"></p>
+          <button class="btn" id="reviveYes" type="button"></button>
+          <button class="btn alt" id="reviveAd" type="button" hidden>ارجع بمشاهدة إعلان 🎬</button>
+          <button class="btn alt" id="reviveCp" type="button" hidden></button>
+          <button class="btn alt" id="reviveNo" type="button">أنهِ الجولة</button>
+        </div>
+        <div class="overlay" id="overlay" hidden>
+          <h2 id="ovTitle"></h2>
+          <p id="ovText"></p>
+          <div class="big"><span id="ovGold">0</span><i class="coin"></i></div>
+          <button class="btn alt small" id="ovDouble" type="button" hidden>ضاعف الذهب بإعلان 🎬</button>
+          <button class="btn alt small" id="wheelBtn2" type="button">عجلة الحظ 🎡</button>
+          <button class="btn" id="againBtn" type="button">العب مرة ثانية</button>
+          <div class="ov-row">
+            <button class="btn alt small" id="ovShare" type="button">شارك نتيجتك</button>
+            <button class="btn alt small" id="ovShopBtn" type="button">المتجر</button>
+            <button class="btn alt small" id="ovMenuBtn" type="button">القائمة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pads">
+      <button class="pad" id="padL" type="button" aria-label="يسار">◀</button>
+      <button class="pad" id="padR" type="button" aria-label="يمين">▶</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script>
+(function () {
+  /* ================= البيانات ================= */
+  var SKINS = [
+    { id: 'fire',  name: 'ناري',   body: '#e0482f', dark: '#b9341f', price: 0 },
+    { id: 'sea',   name: 'بحري',   body: '#2f7fd9', dark: '#1f5aa3', price: 50 },
+    { id: 'olive', name: 'زيتوني', body: '#6b9a3f', dark: '#4a6f2a', price: 100 },
+    { id: 'night', name: 'ليلي',   body: '#34343e', dark: '#16161c', stripe: '#f2b705', price: 180 },
+    { id: 'pearl', name: 'لؤلؤي',  body: '#f1ece2', dark: '#cfc6b4', stripe: '#e0482f', price: 280 },
+    { id: 'gold',  name: 'ذهبي',   body: '#f2b705', dark: '#a97c00', stripe: '#fff3df', price: 500 },
+    { id: 'royal', name: 'ملكي', body: '#8b4fd6', dark: '#5f2fa3', stripe: '#f2b705', price: 0, need: 'd2000' },
+    { id: 'neon',  name: 'نيون', body: '#19c6a7', dark: '#0e8a74', stripe: '#fff3df', price: 0, need: 'd4000' },
+    { id: 'secret', name: 'سراب', body: '#e8c9a0', dark: '#a67c52', stripe: '#19c6a7', price: 0, need: 'secret', hide: true },
+    { id: 'rainbow', name: 'قوس قزح', body: '#ff5c8a', dark: '#b8325c', stripe: '#6fd3ff', price: 0, need: 'code', hide: true },
+    { id: 'abood', name: 'عبود', body: '#ffc800', dark: '#b88600', stripe: '#fff4b0', shine: true, price: 0, need: 'abood', hide: true },
+    { id: 'custom', name: 'لوني', body: '#e0482f', dark: '#9c2f1d', stripe: '#fff3df', price: 0, need: 'custom', hide: true },
+    { id: 'skyblue', name: 'سماوي', body: '#7fd4ff', dark: '#3a9fd6', stripe: '#ffffff', shine: true, price: 0, need: 'code', hide: true },
+    { id: 'midnight', name: 'منتصف الليل', body: '#2a1550', dark: '#150a2c', stripe: '#c9d1e0', price: 0, need: 'code', hide: true },
+    { id: 'pharaoh', name: 'فرعوني', body: '#1e5bd8', dark: '#12388a', stripe: '#ffcf33', shine: true, price: 0, need: 'code', hide: true },
+    { id: 'ghost', name: 'الشبح', body: '#e9f2ff', dark: '#a9bad0', stripe: '#ffffff', ghost: true, price: 0, need: 'secretghost', hide: true },
+    { id: 'volcano', name: 'البركان', body: '#ff4a1c', dark: '#a01e00', stripe: '#ffb400', shine: true, price: 0, need: 'secretvolcano', hide: true },
+    { id: 'ice', name: 'الثلج', body: '#dff3ff', dark: '#8ec5e6', stripe: '#4aa8e0', price: 0, need: 'secretice', hide: true },
+    { id: 'crystal', name: 'كريستال', body: '#a7f3ff', dark: '#4fb6d6', stripe: '#ffffff', shine: true, price: 0, need: 'iap', hide: true },
+    { id: 'sunset', name: 'غروب', body: '#ff7a45', dark: '#b8431a', stripe: '#ffd9a8', shine: true, price: 0, need: 'lvl5', hide: true },
+    { id: 'emerald', name: 'زمرد', body: '#0fa968', dark: '#0a6b42', stripe: '#d6ffe9', shine: true, price: 0, need: 'lvl10', hide: true },
+    { id: 'festive', name: 'احتفالي', body: '#1f8a4c', dark: '#145c33', stripe: '#fff3df', price: 0, need: 'event' }
+  ];
+  var VEHICLES = [
+    { id: 'car',   name: 'سيارة',  w: 50, h: 88,  turn: 1,    lives: 0, gold: 1,    price: 0,   about: 'متوازنة في كل شي' },
+    { id: 'bike',  name: 'دباب',   w: 30, h: 72,  turn: 1.5,  lives: 0, gold: 1,    price: 150, about: 'أصغر حجم وتحويل أسرع بـ 50%' },
+    { id: 'truck', name: 'شاحنة',  w: 62, h: 112, turn: 0.75, lives: 2, gold: 1,    price: 320, about: 'عمرين إضافيين من أول الجولة، لكنها أكبر وأبطأ بالتحويل' },
+    { id: 'sport', name: 'رياضية', w: 48, h: 84,  turn: 1.25, lives: 0, gold: 1.25, price: 480, about: 'تحويل أسرع وأرباح أعلى بـ 25%' },
+    { id: 'jeep',  name: 'جيب',    w: 56, h: 96,  turn: 0.95, lives: 1, gold: 1.1,  price: 420, about: 'عمر إضافي من أول الجولة وأرباح أعلى بـ 10%' },
+    { id: 'camelv', name: 'جمل سريع', w: 44, h: 90, turn: 1.4, lives: 0, gold: 1.3,  price: 650, about: 'تحويل سريع وأرباح أعلى بـ 30%' }
+    ,{ id: 'formula', hide: true, name: 'فورمولا', w: 44, h: 96, turn: 1.8, lives: 0, spd: 1.25, gold: 1.5, price: 1500, about: 'أسرع مركبة: تحويل أسرع بكثير وسرعة طريق أعلى بـ 25% وأرباح +50%' }
+  ];
+  var UPS = [
+    { id: 'control', name: 'التحكم',     max: 5, base: 30, about: 'تغيير المسار أسرع',
+      eff: function (l) { return l ? 'سرعة التحويل ×' + (1 + l * 0.2).toFixed(1) : 'الأساسي'; } },
+    { id: 'shield',  name: 'الدرع',      max: 3, base: 80, about: 'يمتص تصادم في بداية كل جولة',
+      eff: function (l) { return l ? l + (l === 1 ? ' درع' : ' دروع') + ' في كل جولة' : 'ما عندك درع'; } },
+    { id: 'magnet',  name: 'المغناطيس',  max: 5, base: 50, about: 'يسحب الذهب القريب منك',
+      eff: function (l) { return l ? 'مدى السحب ' + l + ' من 5' : 'غير مفعّل'; } },
+    { id: 'value',   name: 'قيمة الذهب', max: 5, base: 60, about: 'كل قطعة ذهب تعطيك أكثر',
+      eff: function (l) { return (1 + l) + ' ذهب لكل قطعة'; } },
+    { id: 'power',  name: 'مدة التعزيزات', max: 5, base: 70, about: 'كل التعزيزات تدوم أطول',
+      eff: function (l) { return l ? '+' + (l * 20) + '% مدة' : 'الأساسي'; } }
+  ];
+  function upSum(s) { var t = 0; UPS.forEach(function (u) { t += s.up[u.id]; }); return t; }
+  var ACH = [
+    { id: 'first', name: 'أول جولة',       about: 'أكمل جولة وحدة',                   reward: 20,  test: function (s) { return s.stats.runs >= 1; } },
+    { id: 'd500',  name: '500 متر',        about: 'وصّل 500 متر في جولة وحدة',        reward: 30,  test: function (s, m) { return m >= 500; } },
+    { id: 'd1000', name: 'ألف متر',        about: 'وصّل 1000 متر في جولة وحدة',       reward: 60,  test: function (s, m) { return m >= 1000; } },
+    { id: 'd2000', name: 'ملك الطريق',     about: 'وصّل 2000 متر في جولة وحدة',       reward: 120, test: function (s, m) { return m >= 2000; } },
+    { id: 'd4000', name: 'شاطئ البحر',     about: 'وصّل 4000 متر في جولة وحدة',        reward: 200, test: function (s, m) { return m >= 4000; } },
+    { id: 'c50',   name: 'جامع الذهب',     about: 'اجمع 50 قطعة ذهب في المجموع',      reward: 30,  test: function (s) { return s.stats.coins >= 50; } },
+    { id: 'c500',  name: 'تاجر الصحراء',   about: 'اجمع 500 قطعة ذهب في المجموع',     reward: 100, test: function (s) { return s.stats.coins >= 500; } },
+    { id: 'p10',   name: 'قوة إضافية',     about: 'التقط 10 تعزيزات',                 reward: 30,  test: function (s) { return s.stats.powers >= 10; } },
+    { id: 'l5',    name: 'محصّن',          about: 'احصل على 5 أعمار بنفس الوقت',      reward: 40,  test: function (s) { return s.stats.maxLives >= 5; } },
+    { id: 'skins', name: 'معرض السكنات',   about: 'امتلك كل السكنات',                 reward: 150, test: function (s) { return SKINS.every(function (k) { return k.need || s.owned.indexOf(k.id) >= 0; }); } },
+    { id: 'veh',   name: 'هاوي مركبات',    about: 'اشتر مركبة جديدة',                 reward: 20,  test: function (s) { return s.ownedV.length >= 2; } },
+    { id: 'upg',   name: 'مطوّر',          about: 'اشتر أول ترقية',                   reward: 20,  test: function (s) { return upSum(s) >= 1; } },
+    { id: 'secret', name: 'اللي يدور يلقى', about: 'لقيت السر المخفي', reward: 200, hidden: true, test: function () { return false; } },
+    { id: 'horn', name: 'بوق', about: 'ضغطت على السيارة 10 مرات', reward: 25, hidden: true, test: function () { return false; } },
+    { id: 'camel', name: 'شفت الجمل', about: 'طلع لك الجمل في القائمة', reward: 30, hidden: true, test: function () { return false; } },
+    { id: 'stars', name: 'مطر النجوم', about: 'ضغطت على سطر المستوى 7 مرات', reward: 50, hidden: true, test: function () { return false; } },
+    { id: 'gcamel', name: 'الجمل الذهبي', about: 'ضغطت على سطر أفضل مسافة 15 مرة', reward: 100, hidden: true, test: function () { return false; } },
+    { id: 'lucky7', name: 'سبعات', about: 'خسرت عند مسافة تنتهي بـ 77', reward: 77, hidden: true, test: function () { return false; } },
+    { id: 'maxup', name: 'خبير الترقيات',  about: 'ارفع ترقية لأعلى مستوى',           reward: 80,  test: function (s) { return UPS.some(function (u) { return s.up[u.id] >= u.max; }); } }
+  ];
+  function upCost(u, lvl) { return Math.round(u.base * Math.pow(lvl + 1, 1.4) / 10) * 10; }
+  function skinById(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return SKINS[0]; }
+  function vehById(id) { for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) return VEHICLES[i]; return VEHICLES[0]; }
+  function cleanName(v) { return String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14); }
+
+  /* ================= الحفظ ================= */
+  var KEY = 'rocks-save-v1', SEED = 1592529460, tampered = false, ACC = { busy: false, timer: 0 };
+  function cyrb53(str, seed) {
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  var PALETTE = ['#e0482f', '#ff7a00', '#f2b705', '#ffd54a', '#a3e635', '#2f9e44', '#0b6e4f', '#19c6a7', '#6fd3ff', '#2f7fd9', '#1d3f8a', '#8b4fd6', '#d94fa8', '#ff5c8a', '#ff4d4d', '#7a1f1f', '#8a5a2b', '#d9a566', '#f1ece2', '#bfbfc6', '#6b6b75', '#34343e', '#15151a', '#ffffff'], COLOR_PRICE = 50;
+  var EXCL = { first: '#00e5ff', d1000: '#ff2bd6', d2000: '#b8ff00', d4000: '#ff9e00', skins: '#c9a0ff', maxup: '#7cffd0' };
+  var LVC = { 3: '#ff8fb1', 7: '#c6ff00' };
+  var ALLC = PALETTE.concat(Object.keys(EXCL).map(function (k) { return EXCL[k]; })).concat(Object.keys(LVC).map(function (k) { return LVC[k]; }));
+  function num(v, d) { return (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.floor(v) : d; }
+  function loadSave() {
+    var d = {
+      wallet: 0, best: 0, owned: ['fire'], skin: 'fire', vehicle: 'car', ownedV: ['car'],
+      mute: false, haptic: true, sens: 1, padSize: 1, qual: 0, quick: false, hist: [], tutDone: false, name: '', env: -1, colors: [], color: '', stripes: [], stripe: '', driver: 0, sticker: 0, lang: 'ar', vup: {}, album: [], ui: 0, wheelDay: '', fogRuns: 0, luckyDay: '', vip: false, acct: null, a11y: { cb: false, font: 0, hand: 0, calm: false }, menuBg: '', menuAc: '', codes: {}, codeT: {}, perks: { heart: false, rich: false },
+      stats: { runs: 0, coins: 0, powers: 0, maxLives: 0 }, ach: {},
+      up: { control: 0, shield: 0, magnet: 0, value: 0, power: 0 }, xp: 0, bestT: 0
+    };
+    try {
+      var raw = localStorage.getItem(KEY), sg = localStorage.getItem(KEY + '-s');
+      if (raw && sg !== null && String(cyrb53(raw, SEED)) !== sg) { raw = null; tampered = true; }
+      if (raw) {
+        var s = JSON.parse(raw);
+        d.wallet = num(s.wallet, 0);
+        d.best = num(s.best, 0);
+        d.mute = s.mute === true; d.xp = num(s.xp, 0); d.bestT = (typeof s.bestT === 'number' && s.bestT > 0) ? s.bestT : 0; d.haptic = s.haptic !== false; d.sens = [0, 1, 2].indexOf(s.sens) >= 0 ? s.sens : 1; d.padSize = [0, 1, 2].indexOf(s.padSize) >= 0 ? s.padSize : 1; d.quick = s.quick === true; d.qual = [0, 1, 2].indexOf(s.qual) >= 0 ? s.qual : 0;
+        d.colors = Array.isArray(s.colors) ? s.colors.filter(function (c) { return ALLC.indexOf(c) >= 0; }) : [];
+        d.color = d.colors.indexOf(s.color) >= 0 ? s.color : '';
+        d.stripes = Array.isArray(s.stripes) ? s.stripes.filter(function (c) { return ALLC.indexOf(c) >= 0; }) : [];
+        d.stripe = d.stripes.indexOf(s.stripe) >= 0 ? s.stripe : '';
+        d.driver = [0, 1, 2, 3, 4].indexOf(s.driver) >= 0 ? s.driver : 0; d.sticker = [0, 1, 2, 3, 4, 5].indexOf(s.sticker) >= 0 ? s.sticker : 0; d.lang = s.lang === 'en' ? 'en' : 'ar';
+        d.vip = s.vip === true; d.a11y = { cb: !!(s.a11y && s.a11y.cb === true), font: (s.a11y && [0, 1, 2].indexOf(s.a11y.font) >= 0) ? s.a11y.font : 0, hand: (s.a11y && [0, 1, 2].indexOf(s.a11y.hand) >= 0) ? s.a11y.hand : 0, calm: !!(s.a11y && s.a11y.calm === true) }; d.acct = (s.acct && typeof s.acct.u === 'string' && /^[a-z0-9_.-]{3,16}$/.test(s.acct.u) && typeof s.acct.k === 'string' && /^[0-9a-f]{64}$/.test(s.acct.k)) ? { u: s.acct.u, k: s.acct.k } : null; d.fogRuns = num(s.fogRuns, 0); d.luckyDay = typeof s.luckyDay === 'string' ? s.luckyDay.slice(0, 40) : '';
+        d.ui = [0, 1, 2].indexOf(s.ui) >= 0 ? s.ui : 0; d.wheelDay = typeof s.wheelDay === 'string' ? s.wheelDay.slice(0, 40) : '';
+        d.vup = {};
+        if (s.vup && typeof s.vup === 'object') VEHICLES.forEach(function (v) { var o = s.vup[v.id]; if (o && typeof o === 'object') { d.vup[v.id] = {}; ['engine', 'gold', 'frame'].forEach(function (k) { var n = o[k]; d.vup[v.id][k] = (typeof n === 'number' && n >= 0 && n <= 5) ? Math.floor(n) : 0; }); } });
+        d.album = Array.isArray(s.album) ? s.album.filter(function (a) { return a && typeof a.img === 'string' && a.img.indexOf('data:image/jpeg') === 0 && a.img.length < 80000 && typeof a.m === 'number' && typeof a.t === 'number'; }).slice(0, 8) : [];
+        d.hist = Array.isArray(s.hist) ? s.hist.filter(function (h) { return h && typeof h.m === 'number' && typeof h.t === 'number'; }).slice(0, 5) : [];
+        d.tutDone = s.tutDone === true || d.wallet > 0 || d.best > 0;
+        d.name = cleanName(s.name);
+        d.menuBg = ['black', 'gold', 'white', 'gray'].indexOf(s.menuBg) >= 0 ? s.menuBg : ''; d.menuAc = ['black', 'gold', 'white', 'gray'].indexOf(s.menuAc) >= 0 ? s.menuAc : '';
+        d.env = (typeof s.env === 'number' && s.env >= -2 && s.env <= 10) ? Math.floor(s.env) : -1;
+        ['GOLD500', 'CAMEL', 'RAINBOW', 'XP1000', 'EID', 'ABOOD', 'FORMULA', 'JEEP', 'TRUCK', 'BIKE', 'SPORT', 'GARAGE', 'SKYBLUE', 'MIDNIGHT', 'PHARAOH', 'LUCKY', 'SNAP', 'SEA', 'OLIVE', 'NIGHT', 'PEARL', 'GOLD', 'ROYAL', 'NEON', 'MIRAGE', 'GHOST', 'VOLCANO', 'ICE'].forEach(function (k) { if (s.codes && s.codes[k] === true) d.codes[k] = true; });
+        ['GOLD500', 'XP1000', 'CAMEL', 'RAINBOW', 'EID', 'ABOOD', 'FORMULA', 'JEEP', 'TRUCK', 'BIKE', 'SPORT', 'GARAGE', 'SKYBLUE', 'MIDNIGHT', 'PHARAOH', 'LUCKY', 'SNAP', 'SEA', 'OLIVE', 'NIGHT', 'PEARL', 'GOLD', 'ROYAL', 'NEON', 'MIRAGE', 'GHOST', 'VOLCANO', 'ICE'].forEach(function (k) { if (s.codeT && typeof s.codeT[k] === 'number' && isFinite(s.codeT[k])) d.codeT[k] = s.codeT[k]; });
+        d.perks.heart = !!(s.perks && s.perks.heart === true); d.perks.rich = !!(s.perks && s.perks.rich === true);
+        if (Array.isArray(s.owned)) {
+          var o = ['fire'];
+          s.owned.forEach(function (id) { if (SKINS.some(function (k) { return k.id === id; }) && o.indexOf(id) < 0) o.push(id); });
+          d.owned = o;
+        }
+        if (d.owned.indexOf(s.skin) >= 0) d.skin = s.skin;
+        if (Array.isArray(s.ownedV)) {
+          var ov = ['car'];
+          s.ownedV.forEach(function (id) { if (VEHICLES.some(function (k) { return k.id === id; }) && ov.indexOf(id) < 0) ov.push(id); });
+          d.ownedV = ov;
+        }
+        if (d.ownedV.indexOf(s.vehicle) >= 0) d.vehicle = s.vehicle;
+        if (s.stats && typeof s.stats === 'object') {
+          Object.keys(d.stats).forEach(function (k) { d.stats[k] = num(s.stats[k], 0); });
+        }
+        if (s.ach && typeof s.ach === 'object') {
+          ACH.forEach(function (a) { if (s.ach[a.id] === true) d.ach[a.id] = true; });
+        }
+        UPS.forEach(function (u) { d.up[u.id] = Math.min(u.max, num(s.up && s.up[u.id], 0)); });
+      } else {
+        d.best = parseInt(localStorage.getItem('rocks-best') || '0', 10) || 0;
+      }
+    } catch (e) {}
+    return d;
+  }
+  var save = loadSave();
+  setTimeout(function () { try { claimLevelExtras(); } catch (e) {} }, 0);
+  Object.keys(save.ach).forEach(function (id) { if (save.ach[id]) grantExcl(id); });
+  if (curEvent() && save.owned.indexOf('festive') < 0) save.owned.push('festive');
+  SKINS.forEach(function (k) { if (k.need && save.ach[k.need] && save.owned.indexOf(k.id) < 0) save.owned.push(k.id); });
+  var TITLES = ['مبتدئ', 'سائق', 'متسابق', 'محترف', 'أسطورة', 'ملك الصحراء'];
+  function lvlOf(xp) { return Math.floor(Math.sqrt(xp / 50)) + 1; }
+  function titleOf(l) { return TITLES[Math.min(5, Math.floor((l - 1) / 2))]; }
+  function lvlText() {
+    var l = lvlOf(save.xp), pr = 50 * (l - 1) * (l - 1), nx = 50 * l * l;
+    return 'المستوى ' + l + ' · ' + titleOf(l) + ' (' + (save.xp - pr) + ' / ' + (nx - pr) + ')';
+  }
+  function curEvent() {
+    try {
+      var P = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      var hm = +P.filter(function (q) { return q.type === 'month'; })[0].value, hd = +P.filter(function (q) { return q.type === 'day'; })[0].value;
+      if (hm === 9) return 'رمضان كريم 🌙';
+      if ((hm === 10 && hd <= 3) || (hm === 12 && hd >= 10 && hd <= 13)) return 'عيدكم مبارك 🎉';
+    } catch (e) {}
+    return '';
+  }
+  function persist() {
+    try {
+      var j = JSON.stringify(save); localStorage.setItem(KEY, j);
+      try { localStorage.setItem(KEY + '-s', String(cyrb53(j, SEED))); } catch (e) { try { localStorage.removeItem(KEY + '-s'); } catch (e2) {} }
+      schedPush();
+    } catch (e) {}
+  }
+
+  /* ================= الصوت والاهتزاز ================= */
+  var AC = null;
+  function audio() {
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+    if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+    return AC;
+  }
+  function tone(freq, dur, type, vol, slideTo, delay) {
+    if (save.mute) return;
+    var a = audio(); if (!a) return;
+    try {
+      var t = a.currentTime + (delay || 0);
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  var SFX = {
+    coin:   function () { tone(880, 0.08, 'square', 0.05); tone(1320, 0.12, 'square', 0.05, 0, 0.07); },
+    crash:  function () { tone(180, 0.55, 'sawtooth', 0.14, 40); tone(90, 0.4, 'square', 0.08, 30); },
+    shield: function () { tone(320, 0.22, 'triangle', 0.14, 120); },
+    life:   function () { tone(520, 0.1, 'triangle', 0.12); tone(780, 0.1, 'triangle', 0.12, 0, 0.09); tone(1040, 0.16, 'triangle', 0.12, 0, 0.18); },
+    power:  function () { tone(500, 0.18, 'triangle', 0.12, 1100); },
+    tick:   function () { tone(440, 0.08, 'square', 0.06); },
+    go:     function () { tone(880, 0.28, 'square', 0.08); },
+    buy:    function () { tone(660, 0.08, 'square', 0.05); tone(990, 0.14, 'square', 0.05, 0, 0.08); },
+    sand:   function () { tone(120, 0.18, 'sawtooth', 0.05, 70); }
+  };
+  function buzz(ms) { try { if (save.haptic !== false && !save.a11y.calm && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+  function muteLabels() {
+    var els = document.querySelectorAll('.muteBtn');
+    for (var i = 0; i < els.length; i++) els[i].textContent = save.mute ? 'الصوت: مطفي' : 'الصوت: شغال';
+    var vs = document.querySelectorAll('.vibBtn');
+    for (var j = 0; j < vs.length; j++) vs[j].textContent = save.haptic === false ? 'الاهتزاز: مطفي' : 'الاهتزاز: شغال';
+  }
+  var eng = null;
+  function engine(on, sp) {
+    var a = AC;
+    if (!on || save.mute) {
+      if (eng && a) { try { eng.g.gain.setTargetAtTime(0.0001, a.currentTime, 0.05); eng.o.stop(a.currentTime + 0.4); } catch (e) {} }
+      eng = null; return;
+    }
+    a = audio(); if (!a) return;
+    try {
+      if (!eng) {
+        var o = a.createOscillator(), g = a.createGain();
+        o.type = 'sawtooth'; g.gain.value = 0.0001; o.connect(g); g.connect(a.destination); o.start();
+        g.gain.setTargetAtTime(0.016, a.currentTime, 0.15); eng = { o: o, g: g };
+      }
+      eng.o.frequency.setTargetAtTime(50 + sp * 0.14, a.currentTime, 0.1);
+    } catch (e) {}
+  }
+
+  /* ================= عناصر الصفحة ================= */
+  function $(id) { return document.getElementById(id); }
+  var screens = { menu: $('screenMenu'), shop: $('screenShop'), lb: $('screenLb'), ach: $('screenAch'), tut: $('screenTut'), game: $('screenGame') };
+  var canvas = $('game'), frame = $('frame'), stage = $('stage'), ctx = canvas.getContext('2d');
+  var overlay = $('overlay'), pauseOv = $('pauseOv'), powersEl = $('powers');
+  var scoreEl = $('score'), goldEl = $('gold'), shieldEl = $('shields');
+  var current = 'menu';
+
+  function show(name) {
+    current = name;
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = (k !== name); });
+    if (name === 'menu') { paintMenu(); syncEnt(); if (tampered) { tampered = false; toast('تم اكتشاف تعديل في الحفظ، رجعت اللعبة من البداية'); } }
+    if (name === 'shop') { renderShop(); }
+    if (name === 'ach') { renderAch(); }
+    if (name === 'lb') { openLb(); }
+    if (name === 'game') { requestAnimationFrame(resize); }
+    refreshWallet();
+    muteLabels();
+  }
+  function refreshWallet() {
+    var els = document.querySelectorAll('.walletVal');
+    for (var i = 0; i < els.length; i++) els[i].textContent = save.wallet;
+    $('menuBest').textContent = save.best;
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+  }
+
+  /* ================= الإنجازات ================= */
+  var banners = [];
+  function pushBanner(main, sub) { banners.push({ main: trS(main), sub: trS(sub || '') }); }
+  function announce(main, sub) {
+    if (current === 'game' && (state === 'playing' || state === 'countdown')) pushBanner(main, sub);
+    else toast(main + ' ' + sub);
+  }
+  function checkAch(runM) {
+    var m = Math.max(save.best, runM || 0), got = [], hadF = save.ownedV.indexOf('formula') >= 0;
+    ACH.forEach(function (a) {
+      if (!save.ach[a.id] && a.test(save, m)) { save.ach[a.id] = true; save.wallet += a.reward; got.push(a); grantExcl(a.id); SKINS.forEach(function (k) { if (k.need === a.id && save.owned.indexOf(k.id) < 0) save.owned.push(k.id); }); }
+    });
+    if (got.length) {
+      persist(); refreshWallet(); SFX.life();
+      got.forEach(function (a) { announce('إنجاز: ' + a.name, '+' + a.reward); });
+      if (!hadF && save.ownedV.indexOf('formula') >= 0) announce('لقيت المركبة السرية: فورمولا', '');
+    }
+  }
+  function renderAch() {
+    var list = $('achList'), done = 0;
+    list.textContent = '';
+    var total = 0;
+    ACH.forEach(function (a) {
+      var ok = save.ach[a.id] === true; if (ok) done++;
+      if (a.hidden && !ok) return;
+      total++;
+      var row = document.createElement('div'); row.className = 'row' + (ok ? ' done' : '');
+      var mark = document.createElement('div'); mark.className = 'mark'; mark.textContent = ok ? '✓' : '•';
+      var info = document.createElement('div'); info.className = 'ach-info';
+      var b = document.createElement('b'); b.textContent = a.name;
+      var sp = document.createElement('span'); sp.textContent = a.about;
+      info.appendChild(b); info.appendChild(sp);
+      var val = document.createElement('div'); val.className = 'rval'; val.textContent = '+' + a.reward;
+      row.appendChild(mark); row.appendChild(info); row.appendChild(val);
+      list.appendChild(row);
+    });
+    $('achCount').textContent = done + ' / ' + total;
+  }
+
+  /* ================= الترتيب ================= */
+  var LB = { db: null, uid: null, can: null, initP: null, subscribed: false, loaded: false, busy: false, again: false, timer: 0 };
+  function lbInit() {
+    if (!LB.initP) {
+      LB.initP = (async function () {
+        try {
+          if (!(window.claude && window.claude.use)) return;
+          LB.db = await window.claude.use('db');
+          var u = await window.claude.use('user');
+          if (u) { LB.uid = await u.id(); LB.can = await u.can('data.write'); }
+        } catch (e) {}
+      })();
+    }
+    return LB.initP;
+  }
+  function setLbStatus(t) { $('lbStatus').textContent = t || ''; }
+  function renderLbList(docs) {
+    var list = $('lbList');
+    list.textContent = '';
+    var shown = 0;
+    docs.forEach(function (d) {
+      var data = d.data() || {};
+      if (typeof data.best !== 'number' || !isFinite(data.best)) return;
+      shown++;
+      var row = document.createElement('div'); row.className = 'row' + (LB.uid && d.id === LB.uid ? ' me' : '');
+      var rank = document.createElement('div'); rank.className = 'rank'; rank.textContent = shown;
+      var nm = document.createElement('div'); nm.className = 'rname';
+      nm.textContent = cleanName(data.name) || 'لاعب';
+      var val = document.createElement('div'); val.className = 'rval'; val.textContent = Math.floor(data.best) + ' م';
+      row.appendChild(rank); row.appendChild(nm); row.appendChild(val);
+      list.appendChild(row);
+    });
+    if (!shown) {
+      var p = document.createElement('p'); p.className = 'status'; p.textContent = 'ما فيه نتائج للحين. كن أول واحد!';
+      list.appendChild(p);
+    }
+  }
+  async function openLb() {
+    $('lbName').value = save.name;
+    setLbStatus('جاري التحميل...');
+    $('lbList').textContent = '';
+    await lbInit();
+    if (current !== 'lb') return;
+    if (!LB.db) { setLbStatus('الترتيب يشتغل بس في النسخة المنشورة وأنت داخل بحسابك.'); return; }
+    if (!LB.uid) setLbStatus('سجّل دخولك عشان تسجّل نتيجتك.');
+    else if (LB.can === false) setLbStatus('حسابك للمشاهدة فقط. تحتاج صلاحية مساهم عشان تسجّل نتيجتك.');
+    else setLbStatus(save.name ? '' : 'اكتب اسمك واضغط حفظ عشان تدخل الترتيب.');
+    if (!LB.subscribed) {
+      LB.subscribed = true;
+      LB.timer = setTimeout(function () { if (!LB.loaded) setLbStatus('تعذر الوصول للترتيب الحين، حاول بعدين.'); }, 10000);
+      try {
+        LB.db.collection('scores').orderBy('best', 'desc').limit(10).onSnapshot(function (snap) {
+          if (!snap.metadata.fromCache) { LB.loaded = true; clearTimeout(LB.timer); }
+          renderLbList(snap.docs);
+          if (LB.loaded && $('lbStatus').textContent === 'جاري التحميل...') setLbStatus('');
+        }, function () { setLbStatus('تعذر قراءة الترتيب.'); });
+      } catch (e) { setLbStatus('تعذر قراءة الترتيب.'); }
+    }
+    submitScore();
+  }
+  async function submitScore() {
+    if (LB.busy) { LB.again = true; return; }
+    LB.busy = true;
+    try {
+      await lbInit();
+      if (!LB.db || !LB.uid || LB.can === false || !save.name || save.best <= 0) return;
+      var ref = LB.db.doc('scores/' + LB.uid);
+      var snap = await ref.get();
+      var cur = snap.exists ? snap.data() : null;
+      var remote = cur && typeof cur.best === 'number' ? cur.best : 0;
+      var best = Math.max(remote, save.best);
+      if (cur && cur.best === best && cur.name === save.name) return;
+      await ref.set({ name: save.name, best: best, ts: Date.now() });
+    } catch (e) {
+    } finally {
+      LB.busy = false;
+      if (LB.again) { LB.again = false; submitScore(); }
+    }
+  }
+  function saveName() {
+    var n = cleanName($('lbName').value);
+    if (!n) { toast('اكتب اسمك أول'); return; }
+    save.name = n; persist();
+    $('lbName').value = n;
+    toast('تم حفظ الاسم');
+    setLbStatus('');
+    submitScore();
+  }
+  $('lbSave').addEventListener('click', saveName);
+  $('lbName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveName(); } });
+
+  /* ================= رسم المركبات ================= */
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function drawBike(c, cx, y, w, h, skin) {
+    c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, cx - 6 + 4, y + 8, 12, h, 6); c.fill();
+    c.fillStyle = '#111';
+    rr(c, cx - 5, y, 10, 26, 5); c.fill();
+    rr(c, cx - 5, y + h - 28, 10, 28, 5); c.fill();
+    c.fillStyle = skin.body; rr(c, cx - 9, y + 16, 18, h - 36, 8); c.fill();
+    c.fillStyle = '#222'; c.fillRect(cx - w / 2, y + 20, w, 5);
+    c.fillStyle = skin.dark; rr(c, cx - 9, y + 30, 18, 22, 8); c.fill();
+    c.fillStyle = skin.stripe || '#fff3df'; c.beginPath(); c.arc(cx, y + 38, 8, 0, 7); c.fill();
+    c.fillStyle = '#1d2b3a'; c.fillRect(cx - 5, y + 33, 10, 4);
+    c.fillStyle = '#fffbe6'; c.fillRect(cx - 3, y + 1, 6, 4);
+    c.fillStyle = '#e0482f'; c.fillRect(cx - 3, y + h - 3, 6, 3);
+  }
+  function drawTruck(c, x, y, w, h, skin) {
+    c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, x + 4, y + 8, w, h, 10); c.fill();
+    c.fillStyle = '#111';
+    [y + 8, y + h - 46, y + h - 24].forEach(function (wy) { c.fillRect(x - 4, wy, 6, 18); c.fillRect(x + w - 2, wy, 6, 18); });
+    c.fillStyle = '#8a8478'; rr(c, x + 1, y + 40, w - 2, h - 42, 6); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 2;
+    for (var i = 1; i < 4; i++) { var ry = y + 40 + i * ((h - 42) / 4); c.beginPath(); c.moveTo(x + 4, ry); c.lineTo(x + w - 4, ry); c.stroke(); }
+    c.fillStyle = skin.body; rr(c, x, y, w, 40, 10); c.fill();
+    c.fillStyle = '#1d2b3a'; rr(c, x + 6, y + 8, w - 12, 14, 4); c.fill();
+    c.fillStyle = skin.stripe || skin.dark; c.fillRect(x + w / 2 - 3, y + 26, 6, 10);
+    c.fillStyle = '#fffbe6'; c.fillRect(x + 4, y + 2, 10, 5); c.fillRect(x + w - 14, y + 2, 10, 5);
+  }
+  function drawFormula(c, cx, y, w, h, skin) {
+    var x = cx - w / 2, bw = w * 0.42, wing = skin.stripe || skin.dark;
+    c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, cx - bw / 2 + 3, y + 8, bw, h, 8); c.fill();
+    c.fillStyle = '#111';
+    c.fillRect(x - 6, y + 12, 9, 22); c.fillRect(x + w - 3, y + 12, 9, 22);
+    c.fillRect(x - 8, y + h - 34, 11, 26); c.fillRect(x + w - 3, y + h - 34, 11, 26);
+    c.fillStyle = skin.dark; c.fillRect(x + 2, y + 21, w - 4, 4); c.fillRect(x + 2, y + h - 24, w - 4, 4);
+    c.fillStyle = wing; c.fillRect(x - 2, y, w + 4, 8);
+    c.fillStyle = skin.body; rr(c, cx - bw / 2, y + 4, bw, h - 14, 10); c.fill();
+    c.fillStyle = skin.dark; c.fillRect(cx - 1.5, y + 10, 3, h * 0.3);
+    c.fillStyle = '#15151a'; rr(c, cx - 6, y + h * 0.38, 12, 18, 6); c.fill();
+    c.fillStyle = wing; c.fillRect(x - 4, y + h - 10, w + 8, 8);
+  }
+  function drawCarOn(c, cx, y, w, h, skin, tilt, alpha, kind) {
+    kind = kind || 'car';
+    if (skin.ghost) alpha = alpha * 0.55;
+    var x = cx - w / 2;
+    c.save();
+    c.globalAlpha = alpha;
+    c.translate(cx, y + h / 2);
+    c.rotate(tilt);
+    c.translate(-cx, -(y + h / 2));
+    if (kind === 'bike') { drawBike(c, cx, y, w, h, skin); }
+    else if (kind === 'truck') { drawTruck(c, x, y, w, h, skin); }
+    else if (kind === 'formula') { drawFormula(c, cx, y, w, h, skin); }
+    else {
+      c.fillStyle = 'rgba(0,0,0,.3)';
+      rr(c, x + 4, y + 8, w, h, 12); c.fill();
+      c.fillStyle = '#111';
+      c.fillRect(x - 4, y + 14, 6, 20); c.fillRect(x + w - 2, y + 14, 6, 20);
+      c.fillRect(x - 4, y + h - 32, 6, 20); c.fillRect(x + w - 2, y + h - 32, 6, 20);
+      c.fillStyle = skin.body;
+      rr(c, x, y, w, h, 14); c.fill();
+      c.fillStyle = skin.stripe || skin.dark;
+      c.fillRect(x + w / 2 - 3, y + 4, 6, 14);
+      if (skin.stripe && kind === 'car') { c.fillRect(x + w / 2 - 3, y + 44, 6, h - 54); }
+      if (kind === 'sport') {
+        c.fillStyle = skin.stripe || '#fff3df';
+        c.fillRect(x + w / 2 - 9, y + 4, 4, h - 14); c.fillRect(x + w / 2 + 5, y + 4, 4, h - 14);
+      }
+      c.fillStyle = '#1d2b3a';
+      rr(c, x + 7, y + 24, w - 14, 18, 5); c.fill();
+      rr(c, x + 8, y + h - 30, w - 16, 12, 4); c.fill();
+      if (kind === 'sport') { c.fillStyle = skin.dark; c.fillRect(x - 4, y + h - 9, w + 8, 7); }
+      c.fillStyle = '#fffbe6';
+      c.fillRect(x + 5, y + 2, 9, 5); c.fillRect(x + w - 14, y + 2, 9, 5);
+      c.fillStyle = 'rgba(255,255,255,.13)'; c.fillRect(x + 7, y + 10, 5, h - 28);
+      drawDriver(c, x + w * 0.36, y + h * 0.42, save.driver); drawSticker(c, x + w / 2, y + (h + 12) / 2, save.sticker, onC(skin.body));
+      if (kind === 'jeep') {
+        c.fillStyle = '#111'; c.fillRect(x + 6, y + 46, w - 12, 4); c.fillRect(x + 6, y + 58, w - 12, 4);
+        c.beginPath(); c.arc(x + w / 2, y + h - 6, 8, 0, 7); c.fill();
+      } else if (kind === 'camelv') {
+        c.fillStyle = skin.dark;
+        c.beginPath(); c.arc(x + w / 2, y + 48, 11, 0, 7); c.arc(x + w / 2, y + 68, 11, 0, 7); c.fill();
+      }
+      if (skin.shine) {
+        var ph = (performance.now() / 1100) % 1, gy = y - 30 + ph * (h + 60);
+        c.save(); rr(c, x, y, w, h, 14); c.clip();
+        var gr = c.createLinearGradient(0, gy - 22, 0, gy + 22);
+        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = gr; c.fillRect(x, gy - 22, w, 44);
+        c.restore();
+      }
+    }
+    c.restore();
+  }
+  function paintPreview(cv, skin, lw, lh, veh) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    cv.width = Math.round(lw * dpr); cv.height = Math.round(lh * dpr);
+    cv.style.width = lw + 'px'; cv.style.height = lh + 'px';
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#26262e'; c.fillRect(0, 0, lw, lh);
+    c.fillStyle = '#e9e1cf';
+    for (var y = 6; y < lh; y += 34) { c.fillRect(lw * 0.12 - 1, y, 3, 16); c.fillRect(lw * 0.88 - 1, y, 3, 16); }
+    var s = Math.min(lw / (veh.w + 34), lh / (veh.h + 30));
+    c.save();
+    c.translate(lw / 2, lh / 2);
+    c.scale(s, s);
+    drawCarOn(c, 0, -veh.h / 2, veh.w, veh.h, skin, 0, 1, veh.id);
+    c.restore();
+  }
+  var menuRun = false, REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function canBuyAny() {
+    var w = save.wallet;
+    return SKINS.some(function (k) { return !k.hide && !k.need && k.price > 0 && save.owned.indexOf(k.id) < 0 && k.price <= w; })
+      || VEHICLES.some(function (k) { return !k.hide && k.price > 0 && save.ownedV.indexOf(k.id) < 0 && k.price <= w; })
+      || UPS.some(function (u) { return save.up[u.id] < u.max && upCost(u, save.up[u.id]) <= w; });
+  }
+  function menuLoop(t) {
+    if (current !== 'menu' || save.a11y.calm) { menuRun = false; return; }
+    var cv = $('menuCar'), sk = skinById(save.skin), v = vehById(save.vehicle), lw = 150, lh = 160, e = t / 1000;
+    var c = cv.getContext('2d'), dpr = cv.width / lw;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#26262e'; c.fillRect(0, 0, lw, lh);
+    c.fillStyle = '#e9e1cf';
+    var off = (e * 90) % 34;
+    for (var y = -34; y < lh; y += 34) { c.fillRect(lw * 0.12 - 1, y + off, 3, 16); c.fillRect(lw * 0.88 - 1, y + off, 3, 16); }
+    var sc = Math.min(lw / (v.w + 34), lh / (v.h + 30));
+    c.save(); c.translate(lw / 2 + Math.sin(e * 1.3) * 5, lh / 2); c.scale(sc, sc);
+    drawCarOn(c, 0, -v.h / 2, v.w, v.h, sk, Math.sin(e * 1.3 + 1.2) * 0.04, 1, v.id);
+    c.restore();
+    requestAnimationFrame(menuLoop);
+  }
+  function paintMenu() {
+    var sk = skinById(save.skin), v = vehById(save.vehicle);
+    paintPreview($('menuCar'), sk, 150, 160, v);
+    if (!menuRun && !REDUCED && !save.a11y.calm) { menuRun = true; requestAnimationFrame(menuLoop); }
+    $('menuCarName').textContent = 'مركبتك: ' + v.name + ' ' + sk.name;
+    $('menuLevel').textContent = lvlText();
+    var lv = lvlOf(save.xp), lp = 50 * (lv - 1) * (lv - 1), ln = 50 * lv * lv;
+    $('lvFill').style.width = Math.max(2, Math.min(100, (save.xp - lp) / (ln - lp) * 100)) + '%';
+    $('wheelDot').hidden = save.wheelDay === new Date().toDateString();
+    $('shopDot').hidden = !canBuyAny();
+    $('acctBtn').textContent = save.acct ? '👤 ' + save.acct.u : '👤 الحساب';
+    $('menuEvent').textContent = curEvent() || (fridayNow() ? 'جمعة مباركة 🕌 أرباح +20% اليوم' : '');
+    $('screenMenu').style.boxShadow = fridayNow() ? '0 0 0 2px #f2b705, 0 0 22px rgba(242,183,5,.35)' : '';
+  }
+
+  /* ================= المتجر ================= */
+  var shopTab = 'skins';
+  function renderShop() {
+    $('tabSkins').setAttribute('aria-pressed', shopTab === 'skins');
+    $('tabVeh').setAttribute('aria-pressed', shopTab === 'veh');
+    $('tabUps').setAttribute('aria-pressed', shopTab === 'ups');
+    $('tabStore').hidden = !MON.store; $('tabStore').setAttribute('aria-pressed', shopTab === 'store');
+    var body = $('shopBody'), h = '', curV = vehById(save.vehicle);
+    if (shopTab === 'skins') {
+      h = '<div class="grid">';
+      SKINS.forEach(function (s) {
+        var owned = save.owned.indexOf(s.id) >= 0, sel = save.skin === s.id, btn;
+        if (s.hide && !owned) return;
+        if (sel) btn = '<button class="btn small buy done" type="button" disabled>مستخدمة</button>';
+        else if (s.need && !owned) btn = '<button class="btn small buy done" type="button" disabled>🔒 ' + (ACH.filter(function (a) { return a.id === s.need; })[0] || { name: 'يظهر في المناسبات' }).name + '</button>';
+        else if (owned) btn = '<button class="btn alt small buy" type="button" data-act="use" data-id="' + s.id + '">استخدم</button>';
+        else btn = '<button class="btn small buy' + (save.wallet < s.price ? ' poor' : '') + '" type="button" data-act="buy" data-id="' + s.id + '"><i class="coin"></i>' + s.price + '</button>';
+        h += '<div class="card' + (sel ? ' sel' : '') + '"><canvas data-skin="' + s.id + '"></canvas><b>' + s.name + '</b>' + btn + '</div>';
+      });
+      h += '</div>';
+      body.innerHTML = h;
+      var cvs = body.querySelectorAll('canvas[data-skin]');
+      for (var i = 0; i < cvs.length; i++) paintPreview(cvs[i], skinById(cvs[i].getAttribute('data-skin')), 84, 112, curV);
+    } else if (shopTab === 'veh') {
+      h = '<div class="grid">';
+      VEHICLES.forEach(function (v) {
+        var owned = save.ownedV.indexOf(v.id) >= 0, sel = save.vehicle === v.id, btn;
+        if (v.hide && !owned) return;
+        if (sel) btn = '<button class="btn small buy done" type="button" disabled>مستخدمة</button>';
+        else if (owned) btn = '<button class="btn alt small buy" type="button" data-act="vuse" data-id="' + v.id + '">استخدم</button>';
+        else btn = '<button class="btn small buy' + (save.wallet < v.price ? ' poor' : '') + '" type="button" data-act="vbuy" data-id="' + v.id + '"><i class="coin"></i>' + v.price + '</button>';
+        h += '<div class="card' + (sel ? ' sel' : '') + '"><canvas data-veh="' + v.id + '"></canvas><b>' + v.name + '</b><small>' + v.about + '</small>' + btn + '</div>';
+      });
+      h += '</div>';
+      body.innerHTML = h;
+      var cv2 = body.querySelectorAll('canvas[data-veh]'), sk = skinById(save.skin);
+      for (var j = 0; j < cv2.length; j++) paintPreview(cv2[j], sk, 84, 124, vehById(cv2[j].getAttribute('data-veh')));
+    } else if (shopTab === 'store') {
+      renderStore(body);
+    } else {
+      h = '<div class="ups">';
+      UPS.forEach(function (u) {
+        var lvl = save.up[u.id], maxed = lvl >= u.max, cost = upCost(u, lvl), pips = '';
+        for (var p = 0; p < u.max; p++) pips += '<i class="pip' + (p < lvl ? ' on' : '') + '"></i>';
+        var btn = maxed
+          ? '<button class="btn small buy done" type="button" disabled>أقصى مستوى</button>'
+          : '<button class="btn small buy' + (save.wallet < cost ? ' poor' : '') + '" type="button" data-act="up" data-id="' + u.id + '"><i class="coin"></i>' + cost + '</button>';
+        h += '<div class="up"><div class="up-info"><b>' + u.name + '</b><span>' + u.about + '</span><span>' + u.eff(lvl) + '</span><div class="pips">' + pips + '</div></div>' + btn + '</div>';
+      });
+      h += '</div>';
+      body.innerHTML = h;
+    }
+  }
+  $('shopBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+    if (act === 'use') {
+      save.skin = id; persist(); renderShop();
+    } else if (act === 'buy') {
+      var s = skinById(id);
+      if (save.wallet < s.price) { toast('ذهبك ما يكفي. ناقصك ' + (s.price - save.wallet)); return; }
+      save.wallet -= s.price; save.owned.push(id); save.skin = id; persist(); renderShop(); refreshWallet(); SFX.buy(); toast('اشتريت سكن ' + s.name); checkAch(0);
+    } else if (act === 'vuse') {
+      save.vehicle = id; persist(); renderShop();
+    } else if (act === 'vbuy') {
+      var v = vehById(id);
+      if (save.wallet < v.price) { toast('ذهبك ما يكفي. ناقصك ' + (v.price - save.wallet)); return; }
+      save.wallet -= v.price; save.ownedV.push(id); save.vehicle = id; persist(); renderShop(); refreshWallet(); SFX.buy(); toast('اشتريت ' + v.name); checkAch(0);
+    } else if (act === 'pbuy') {
+      buyProduct(id);
+    } else if (act === 'up') {
+      var u = UPS.filter(function (k) { return k.id === id; })[0], lvl = save.up[id], cost = upCost(u, lvl);
+      if (lvl >= u.max) return;
+      if (save.wallet < cost) { toast('ذهبك ما يكفي. ناقصك ' + (cost - save.wallet)); return; }
+      save.wallet -= cost; save.up[id] = lvl + 1; persist(); renderShop(); refreshWallet(); SFX.buy(); toast('تمت ترقية ' + u.name); checkAch(0);
+    }
+  });
+  $('tabSkins').addEventListener('click', function () { shopTab = 'skins'; renderShop(); });
+  $('tabVeh').addEventListener('click', function () { shopTab = 'veh'; renderShop(); });
+  $('tabUps').addEventListener('click', function () { shopTab = 'ups'; renderShop(); });
+  $('tabStore').addEventListener('click', function () { shopTab = 'store'; renderShop(); });
+
+  /* ================= اللعبة ================= */
+  var W = 360, H = 640, ROAD_L = 30, ROAD_R = 330, LANE_W = 100;
+  function laneX(i) { return ROAD_L + LANE_W * (i + 0.5); }
+
+  function resize() {
+    if (current !== 'game') return;
+    var box = stage.getBoundingClientRect();
+    var s = Math.min(box.width / W, box.height / H);
+    if (!isFinite(s) || s <= 0) return;
+    var cw = Math.floor(W * s), ch = Math.floor(H * s);
+    frame.style.width = cw + 'px';
+    frame.style.height = ch + 'px';
+    var dpr = Math.min(window.devicePixelRatio || 1, [1.5, 2, 2.5][ql]);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    draw();
+  }
+
+  /* menu | countdown | playing | paused | crashed | over */
+  var state = 'menu';
+  var targetLane, carX, speed, dist, coins, gold, obstacles, sinceSpawn, gap, roadOffset;
+  var shake, flash, flashColor, crashT, shields, invuln, turnRate, coinValue, magnet, skin, veh, milestone;
+  var cdT, lastCd, sandT, pw, bannerT, bannerMain, bannerSub, tint, lastPowersKey;
+  var parts, dustAcc, gcur, scur, seaCur, lastRunM;
+  var car = { w: 50, h: 88, y: H - 150 };
+
+  var BIOMES = [
+    { name: 'الصباح',        tint: [0, 0, 0, 0],        g: [217, 165, 102], s: [201, 148, 85],  sea: 0 },
+    { name: 'غروب الشمس',  tint: [255, 110, 30, 0.2], g: [217, 165, 102], s: [201, 148, 85],  sea: 0 },
+    { name: 'الليل',        tint: [8, 12, 48, 0.5],    g: [217, 165, 102], s: [201, 148, 85],  sea: 0 },
+    { name: 'الجبال',       tint: [60, 90, 140, 0.12], g: [143, 150, 132], s: [122, 130, 112], sea: 0 },
+    { name: 'الساحل',       tint: [0, 0, 0, 0],        g: [234, 217, 166], s: [217, 197, 138], sea: 1 },
+    { name: 'عاصفة رمل', tint: [190, 140, 70, 0.38], g: [217, 165, 102], s: [201, 148, 85], sea: 0 },
+    { name: 'ضباب', tint: [200, 210, 220, 0.42], g: [170, 175, 165], s: [150, 155, 148], sea: 0 },
+    { name: 'نص الليل', tint: [2, 4, 24, 0.68], g: [217, 165, 102], s: [201, 148, 85], sea: 0 },
+    { name: 'الفجر', tint: [255, 140, 170, 0.22], g: [217, 165, 102], s: [201, 148, 85], sea: 0 },
+    { name: 'الظهر الحار', tint: [255, 235, 150, 0.16], g: [226, 178, 112], s: [210, 160, 95], sea: 0 },
+    { name: 'مطر', tint: [40, 60, 90, 0.35], g: [120, 130, 142], s: [100, 110, 124], sea: 0, rain: true }
+  ];
+  var PW = {
+    double: { label: 'ذهب ×2',   color: '#f2b705', time: 8 },
+    slow:   { label: 'تباطؤ',    color: '#6fd3ff', time: 5 },
+    magnet: { label: 'مغناطيس',  color: '#e0482f', time: 8 },
+    x5:     { label: 'ذهب ×5',   color: '#ffd54a', time: 6 },
+    bomb:   { label: 'انفجار',   color: '#ff3b30', time: 0 },
+    heart:  { label: 'قلب',      color: '#ff5c8a', time: 0 },
+    turbo:  { label: 'اندفاع',   color: '#ff7a00', time: 5 }
+  };
+  var PW_KINDS = ['double', 'slow', 'magnet', 'turbo', 'x5'], ALLPW = PW_KINDS.concat(['bomb', 'heart']);
+  var mode = 'normal', rushT = 60, timeT = 0, goalI = 0, goalDone = false, runPw = 0, duoS = [], endMsg = '';
+  var GOALS = [
+    { t: 'اجمع 30 ذهب', f: function () { return coins >= 30; } },
+    { t: 'اقطع 800 متر', f: function () { return meters() >= 800; } },
+    { t: 'التقط 3 تعزيزات', f: function () { return runPw >= 3; } }
+  ];
+  var MODE_NAMES = { speed: 'تحدّي السرعة', rush: 'سباق الذهب: 60 ثانية', one: 'حياة واحدة', time: 'ضد الوقت: 1000 متر', rev: 'الأزرار معكوسة!', night: 'الليل الدائم', duo: 'تناوب لاعبين', boss: 'الزعيم قادم', gold: 'ذهب فقط', camel: 'طور الجمل' };
+  var zoneI = 0, tunnelT = 0, tunnelSw = false, bombQ = false, lastXp = 0, cleanEnd = false, prevFree = [];
+  var combo = 0, cp = null, lifeMs = 0, floats = [], challenge = false, hinted = false, passed = false, lastStars = 0;
+  function mkGlow(col, r) {
+    var c = document.createElement('canvas'); c.width = c.height = r * 2;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(r, r, 0, r, r, r);
+    gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
+  }
+  var GLOW_Y = mkGlow('rgba(255,200,60,0.9)', 28), GLOW_W = mkGlow('rgba(255,244,214,0.9)', 80), VIG = (function () {
+    var c = document.createElement('canvas'); c.width = 180; c.height = 320;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(90, 170, 90, 90, 160, 230);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.62)'); g.fillStyle = gr; g.fillRect(0, 0, 180, 320); return c;
+  })();
+  var GL = {}, ql = 2, fAcc = 0, fN = 0, fBad = 0;
+  var ONC_SKIN = { body: '#5b6ee0', dark: '#3a49a8' };
+
+  function reset() {
+    skin = skinById(save.skin);
+    veh = vehById(save.vehicle);
+    car.w = veh.w; car.h = veh.h; car.y = H - 62 - veh.h;
+    targetLane = 1; carX = laneX(1);
+    speed = 260; dist = 0; coins = 0; gold = 0; milestone = 0; obstacles = [];
+    sinceSpawn = 0; gap = 320; roadOffset = 0; shake = 0; flash = 0; flashColor = '242,183,5'; crashT = 0; invuln = 0;
+    sandT = 0; pw = { double: 0, slow: 0, magnet: 0, turbo: 0, x5: 0 };
+    banners = []; bannerT = 0; bannerMain = ''; bannerSub = '';
+    tint = [0, 0, 0, 0]; lastPowersKey = '';
+    parts = []; dustAcc = 0; combo = 0; floats = []; hinted = false; passed = false; zoneI = 0; tunnelT = 0; tunnelSw = false; bombQ = false; cleanEnd = false; prevFree = [];
+    gcur = BIOMES[0].g.slice(); scur = BIOMES[0].s.slice(); seaCur = 0;
+    turnRate = 14 * (1 + save.up.control * 0.2) * veh.turn * (1 + vlv('engine') * 0.08);
+    shields = save.up.shield + veh.lives + (vlv('frame') >= 3 ? 1 : 0);
+    magnet = save.up.magnet;
+    coinValue = 1 + save.up.value;
+    updateHud();
+    powersEl.innerHTML = ''; lastPowersKey = '';
+    renderPowers();
+    noteLives();
+  }
+  function applyEnv(i) {
+    var b = BIOMES[i]; zoneI = i;
+    tint = b.tint.slice(); gcur = b.g.slice(); scur = b.s.slice(); seaCur = b.sea;
+  }
+  function noteLives() {
+    if (shields > save.stats.maxLives) save.stats.maxLives = shields;
+    checkAch(state === 'menu' ? 0 : meters());
+  }
+  function meters() { return Math.floor(dist / 30) + coins * 10; }
+  function updateHud() {
+    scoreEl.textContent = meters();
+    goldEl.textContent = gold;
+    shieldEl.textContent = shields;
+  }
+  function renderPowers() {
+    var key = '', h = '';
+    PW_KINDS.forEach(function (k) {
+      if (pw[k] > 0) {
+        var s = Math.ceil(pw[k]);
+        key += k + s + ';';
+        h += '<span class="chip" style="--c:' + PW[k].color + '">' + PW[k].label + ' ' + s + '</span>';
+      }
+    });
+    if (key !== lastPowersKey) { lastPowersKey = key; powersEl.innerHTML = h; }
+  }
+
+  function burst(n, colors) {
+    for (var i = 0; i < n && parts.length < 160; i++) {
+      var a = Math.random() * 6.283, sp = 60 + Math.random() * 200;
+      parts.push({ x: carX, y: car.y + car.h / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.6, max: 0.6, r: 2 + Math.random() * 4, c: colors[i % colors.length] });
+    }
+  }
+  function useShield() {
+    shields--; lostLife = true; invuln = 1; shake = 8; flash = 0.3; flashColor = '111,211,255';
+    SFX.shield(); buzz(60); burst(10, ['#6fd3ff', '#ffffff']);
+    updateHud();
+  }
+  function crashNow() {
+    state = 'crashed'; crashT = 0; shake = 14;
+    SFX.crash(); buzz(220);
+    burst(26, [skin.body, '#8a8478', '#f2b705', '#111']);
+  }
+  function move(dir) {
+    if (state !== 'playing') return;
+    if (mode === 'rev') dir = -dir;
+    if (speed > 450) SFX.squeal();
+    var n = targetLane + dir;
+    if (n < 0 || n > 2) {
+      if (invuln > 0 || devGod) return;
+      carX += dir * 40;
+      if (shields > 0) { useShield(); return; }
+      crashNow();
+      return;
+    }
+    targetLane = n;
+  }
+
+  function pickObstacle(m, safe) {
+    if (mode === 'gold') return { t: 'rock', w: 66, h: 56, y: -70 };
+    if (m >= 300 && Math.random() < 0.20) return { t: 'camel', w: 56, h: 90, y: -100 };
+    return Math.random() < 0.35 ? { t: 'barrel', w: 44, h: 58, y: -70 } : { t: 'rock', w: 66, h: 56, y: -70 };
+  }
+  function spawnRow() {
+    var lanes = [0, 1, 2], m = meters();
+    var count = (m > 150 && Math.random() < 0.55) ? 2 : 1, picked = [];
+    /* مسار نجاة مضمون: لازم يكون فيه مسار فاضي في الصف الجديد يوصله اللاعب من مسار فاضي في الصف السابق، حسب الوقت الفعلي بين الصفين */
+    var rowT = gap / Math.max(speed, 1), steps = Math.floor(rowT / 0.3), okLanes = [0, 1, 2];
+    if (prevFree.length) {
+      okLanes = [0, 1, 2].filter(function (l) { return prevFree.some(function (f) { return Math.abs(f - l) <= steps; }); });
+    }
+    var keep = okLanes[Math.floor(Math.random() * okLanes.length)];
+    lanes.splice(lanes.indexOf(keep), 1);
+    var pool = lanes.slice(); lanes = [keep];
+    count = Math.min(count, pool.length);
+    for (var n = 0; n < count; n++) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    lanes = lanes.concat(pool);
+    prevFree = lanes.slice();
+    picked.forEach(function (l) {
+      var o = pickObstacle(m, count > 1); o.x = laneX(l);
+      if (o.t === 'oncoming') o.extra = 200 + speed * 0.4;
+      obstacles.push(o);
+    });
+    if (lanes.length) {
+      var fl = lanes[Math.floor(Math.random() * lanes.length)], r = Math.random();
+      if (r < (mode === 'gold' ? 0.95 : 0.45)) obstacles.push({ t: 'coin', x: laneX(fl), w: 30, h: 30, y: -150 });
+      else if (r < 0.55 && !nopw()) obstacles.push({ t: 'pw', kind: ALLPW[Math.floor(Math.random() * ALLPW.length)], x: laneX(fl), w: 34, h: 34, y: -150 });
+      else if (r < 0.60 && m >= 100 && !nopw()) obstacles.push({ t: 'box', x: laneX(fl), w: 36, h: 36, y: -150 });
+    }
+  }
+  function overlap(a, b, pad) {
+    return Math.abs(a.x - b.x) < (a.w + b.w) / 2 - pad && Math.abs(a.cy - b.cy) < (a.h + b.h) / 2 - pad;
+  }
+
+  function update(dt) {
+    if (state !== 'playing') { if (eng) engine(false); if (amb) ambient(false); }
+    if (state === 'countdown') {
+      cdT -= dt;
+      var n = Math.ceil(cdT);
+      if (n !== lastCd) { lastCd = n; if (n > 0) SFX.tick(); }
+      if (cdT <= 0) { state = 'playing'; SFX.go(); }
+    } else if (state === 'playing') {
+      var ms = Math.floor(meters() / 100);
+      while (milestone < ms) {
+        milestone++;
+        if (milestone % 10 === 0) {
+          var sub = '';
+          cp = { m: milestone * 100, dist: dist, coins: coins, gold: gold, shields: shields, milestone: milestone };
+          if (shields < 5 && milestone > lifeMs) { lifeMs = milestone; shields++; cp.shields = shields; sub = '+1 عمر'; SFX.life(); noteLives(); }
+          pushBanner((milestone * 100) + ' متر', sub);
+          flash = 0.25; flashColor = '111,211,255';
+        }
+        if (mode === 'boss' && milestone % 5 === 0) { var bl = Math.random() < 0.5 ? 0 : 1; obstacles.push({ t: 'boss', x: (laneX(bl) + laneX(bl + 1)) / 2, w: 196, h: 150, y: -170 }); sinceSpawn = -380; }
+        if (milestone % 5 === 0) { tunnelT = 3.2; tunnelSw = false; pushBanner('نفق!', ''); }
+        checkAch(meters());
+      }
+      if (tunnelT > 0) {
+        tunnelT -= dt;
+        if (!tunnelSw && tunnelT < 1.6) {
+          tunnelSw = true;
+          if (mode !== 'night' && save.env === -1) {
+            var nz; do { nz = Math.floor(Math.random() * BIOMES.length); } while (nz === zoneI);
+            zoneI = nz; pushBanner(BIOMES[zoneI].name, '');
+          }
+        }
+      }
+      PW_KINDS.forEach(function (k) { if (pw[k] > 0) pw[k] = Math.max(0, pw[k] - dt); });
+      if (sandT > 0) sandT = Math.max(0, sandT - dt);
+      var targetSpeed = (mode === 'speed' ? 620 : mode === 'camel' ? 380 : Math.min(800, 260 * Math.pow(1.05, milestone))) * (veh.spd || 1);
+      if (pw.slow > 0) targetSpeed *= 0.6;
+      if (pw.turbo > 0) targetSpeed *= 1.3;
+      if (sandT > 0) targetSpeed *= 0.55;
+      speed += (targetSpeed - speed) * Math.min(1, dt * 4);
+      dist += speed * dt;
+      var mm = meters();
+      if (!challenge && save.best >= 200) {
+        if (!hinted && mm >= save.best - 50 && mm < save.best) { hinted = true; pushBanner('قربت من رقمك!', 'باقي ' + (save.best - mm) + ' متر'); }
+        if (!passed && mm > save.best) { passed = true; pushBanner('رقم قياسي جديد!', ''); SFX.life(); }
+      }
+      if (state === 'playing') {
+        if (mode === 'rush') { rushT -= dt; if (rushT <= 0) endRun('انتهى الوقت!'); }
+        if (mode === 'time') {
+          timeT += dt;
+          if (meters() >= 1000) {
+            var bt = save.bestT || 0;
+            if (!bt || timeT < bt) { save.bestT = timeT; bt = timeT; persist(); }
+            endRun('وصلت! ' + timeT.toFixed(1) + ' ث (أفضل: ' + bt.toFixed(1) + ')');
+          }
+        }
+        if (mode === 'goal' && !goalDone && GOALS[goalI].f()) { goalDone = true; gold += 100; pushBanner('تحقق الهدف!', '+100 ذهب'); SFX.life(); }
+      }
+      roadOffset = (roadOffset + speed * dt) % 120;
+      carX += (laneX(targetLane) - carX) * Math.min(1, dt * turnRate * (BIOMES[zoneI].rain ? 0.5 : 1));
+      if (invuln > 0) invuln = Math.max(0, invuln - dt);
+      sinceSpawn += speed * dt;
+      if (sinceSpawn >= gap) {
+        sinceSpawn = 0;
+        gap = Math.max(210, 360 - speed * 0.22);
+        spawnRow();
+      }
+      dustAcc += dt * (sandT > 0 ? 70 : 32);
+      while (dustAcc >= 1 && parts.length < 160) {
+        dustAcc -= 1;
+        parts.push({ x: carX + (Math.random() - 0.5) * car.w * 0.8, y: car.y + car.h - 4, vx: (Math.random() - 0.5) * 36, vy: speed * 0.45 + Math.random() * 40, life: 0.5, max: 0.5, r: 2.5 + Math.random() * 3, c: sandT > 0 ? '#c99455' : '#e6d5b0' });
+      }
+      var mg = Math.max(magnet, pw.magnet > 0 ? 5 : 0);
+      var me = { x: carX, cy: car.y + car.h / 2, w: car.w, h: car.h };
+      for (var i = obstacles.length - 1; i >= 0; i--) {
+        var o = obstacles[i];
+        o.y += (speed + (o.extra || 0)) * dt;
+        if (o.t === 'roller') {
+          o.x += o.vx * dt; o.ang += o.vx * dt / 22;
+          if (o.x < ROAD_L + 26) { o.x = ROAD_L + 26; o.vx = Math.abs(o.vx); }
+          if (o.x > ROAD_R - 26) { o.x = ROAD_R - 26; o.vx = -Math.abs(o.vx); }
+        }
+        if (o.t === 'coin' && mg > 0) {
+          var dy = Math.abs((o.y + 15) - me.cy);
+          if (dy < 90 + mg * 60) o.x += (carX - o.x) * Math.min(1, dt * (5 + mg * 2.5));
+        }
+        var ob = { x: o.x, cy: o.y + o.h / 2, w: o.w, h: o.h };
+        if (o.t === 'coin') {
+          if (overlap(me, ob, 0)) {
+            coins++; combo++; gold += coinValue * gmul(); save.stats.coins++;
+            floats.push({ x: carX, y: car.y - 8, t: 0, s: '+' + coinValue * gmul() }); burst(5, ['#f2b705', '#fff3df']); buzz(12);
+            obstacles.splice(i, 1); flash = 0.15; flashColor = '242,183,5'; SFX.coin(); checkAch(meters()); continue;
+          }
+        } else if (o.t === 'pw') {
+          if (overlap(me, ob, 0)) {
+            givePw(o.kind); save.stats.powers++;
+            obstacles.splice(i, 1); flash = 0.2; flashColor = '255,255,255'; SFX.power(); checkAch(meters()); continue;
+          }
+        } else if (o.t === 'box') {
+          if (overlap(me, ob, 0)) {
+            var r2 = Math.random(), bs = '';
+            if (r2 < 0.4) { var bg = 5 * coinValue; gold += bg; bs = '+' + bg + ' ذهب'; }
+            else if (r2 < 0.6 && shields < 5) { shields++; noteLives(); updateHud(); bs = '+1 عمر'; }
+            else { var kk = ALLPW[Math.floor(Math.random() * ALLPW.length)]; givePw(kk); bs = PW[kk].label; }
+            pushBanner('صندوق مفاجآت!', bs); obstacles.splice(i, 1); flash = 0.2; flashColor = '255,255,255';
+            SFX.power(); buzz(25); burst(14, ['#f2b705', '#fff3df', '#e0482f']); continue;
+          }
+        } else if (o.t === 'sand') {
+          if (overlap(me, ob, 10)) { if (sandT <= 0) SFX.sand(); sandT = 0.8; }
+        } else if (mode === 'rush') {
+          if (overlap(me, ob, 8)) { sandT = 1; shake = 3; SFX.sand(); obstacles.splice(i, 1); continue; }
+        } else if (pw.turbo > 0) {
+          if (overlap(me, ob, 0)) { burst(6, ['#ff7a00', '#fff3df']); shake = 4; buzz(15); obstacles.splice(i, 1); continue; }
+        } else if (invuln <= 0 && !devGod && overlap(me, ob, 8)) {
+          if (shields > 0) { useShield(); obstacles.splice(i, 1); continue; }
+          crashNow();
+          break;
+        }
+        if (o.y > H + 20) { if (o.t === 'coin') combo = 0; obstacles.splice(i, 1); }
+      }
+      if (bombQ) {
+        bombQ = false;
+        for (var q2 = obstacles.length - 1; q2 >= 0; q2--) { var t2 = obstacles[q2].t; if (t2 !== 'coin' && t2 !== 'pw' && t2 !== 'box') obstacles.splice(q2, 1); }
+      }
+      updateHud();
+      renderPowers();
+      engine(true, speed); ambient(true);
+    } else if (state === 'crashed') {
+      crashT += dt;
+      shake = cleanEnd ? 0 : Math.max(0, 14 * (1 - crashT / 0.6));
+      if (crashT > 0.7) { if (!cleanEnd && canRevive()) askRevive(); else finish(); }
+    }
+    for (var q = parts.length - 1; q >= 0; q--) {
+      var p = parts[q];
+      p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.life <= 0) parts.splice(q, 1);
+    }
+    for (var fi = floats.length - 1; fi >= 0; fi--) { floats[fi].t += dt; if (floats[fi].t > 0.7) floats.splice(fi, 1); }
+    if (shake > 0 && state !== 'crashed') shake = Math.max(0, shake - dt * 30);
+    if (state === 'playing' && lostLife && shields === 0 && ql >= 1) { smokeT -= dt; if (smokeT <= 0 && smoke.length < 26) { smokeT = 0.07; smoke.push({ x: carX + (Math.random() - 0.5) * 12, y: car.y + car.h - 4, t: 0 }); } }
+    for (var si = smoke.length - 1; si >= 0; si--) { var sp = smoke[si]; sp.t += dt; sp.y += speed * dt * 0.7; sp.x += Math.sin(sp.t * 6 + si) * 0.3; if (sp.t > 0.9) smoke.splice(si, 1); }
+    if (state === 'playing' && BIOMES[zoneI].rain && !save.a11y.calm) { boltT -= dt; if (boltT <= 0) { boltT = 4 + Math.random() * 6; flash = 0.35; flashColor = '255,255,255'; SFX.thunder(); buzz(30); } }
+    if (flash > 0) flash = Math.max(0, flash - dt);
+    if (bannerT > 0) bannerT = Math.max(0, bannerT - dt);
+    if (bannerT <= 0 && banners.length && (state === 'playing' || state === 'countdown')) {
+      var nb = banners.shift(); bannerMain = nb.main; bannerSub = nb.sub; bannerT = 2.6;
+    }
+    if (state === 'playing' || state === 'crashed') {
+      var bi = BIOMES[zoneI], k = Math.min(1, dt * 0.8), c;
+      for (c = 0; c < 4; c++) tint[c] += (bi.tint[c] - tint[c]) * k;
+      for (c = 0; c < 3; c++) { gcur[c] += (bi.g[c] - gcur[c]) * k; scur[c] += (bi.s[c] - scur[c]) * k; }
+      seaCur += (bi.sea - seaCur) * k;
+    }
+  }
+
+  function bankRun() {
+    var m = meters();
+    var earned = Math.round((gold + Math.floor(m / 15)) * veh.gold * (1 + vlv('gold') * 0.06) * (fridayNow() ? 1.2 : 1) * (mode === 'one' ? 2 : challenge ? 1.5 : 1));
+    var isBest = !challenge && !devRun && m > save.best;
+    if (isBest) save.best = m;
+    save.wallet += earned;
+    save.stats.runs++;
+    if (!devRun && m >= 177 && m % 100 === 77) secretAch('lucky7');
+    if (!devRun && !challenge) {
+      if (m >= 1000 && coins === 0) secretSkin('ghost');
+      if (BIOMES[zoneI].name === 'ضباب') { save.fogRuns++; if (save.fogRuns >= 3) secretSkin('ice'); }
+    }
+    var xp = devRun ? 0 : Math.floor(m / 10) + coins * 2, l0 = lvlOf(save.xp);
+    save.xp += xp; lastXp = xp;
+    var l1 = lvlOf(save.xp);
+    if (l1 > l0) { save.wallet += 25 * l1; announce('مستوى ' + l1 + '!', titleOf(l1) + ' +' + 25 * l1); claimLevelExtras(); }
+    if (!devRun) { save.hist.push({ m: m, t: Date.now() }); save.hist.sort(function (a, b) { return b.m - a.m; }); save.hist.length = Math.min(5, save.hist.length); }
+    persist();
+    refreshWallet();
+    checkAch(m);
+    lastRunM = m; lastStars = m >= 2500 ? 3 : m >= 1000 ? 2 : m >= 300 ? 1 : 0;
+    return { m: m, earned: earned, isBest: isBest };
+  }
+  function finish() {
+    state = 'over';
+    var r = bankRun();
+    $('ovTitle').textContent = (r.isBest ? 'رقم قياسي جديد!' : 'تصادمت!') + ' ' + '★★★'.slice(0, lastStars) + '☆☆☆'.slice(lastStars);
+    $('ovText').textContent = 'وصلت ' + r.m + ' متر. الأفضل عندك ' + save.best + ' متر. خبرة +' + lastXp + '. ربحت:';
+    $('ovGold').textContent = '+' + r.earned;
+    lastEarned = r.earned; $('ovDouble').hidden = !(r.earned > 0 && adOk());
+    if (r.isBest) snapShot(r.m);
+    if (mode === 'duo') { duoS.push(r.m); endMsg = duoS.length === 1 ? 'دور اللاعب 2، سلّم الجوال' : (duoS[0] === duoS[1] ? 'تعادل!' : 'فاز اللاعب ' + (duoS[0] > duoS[1] ? 1 : 2) + '! ' + duoS[0] + ' م مقابل ' + duoS[1] + ' م'); }
+    if (endMsg) { $('ovTitle').textContent = endMsg; endMsg = ''; }
+    if (save.quick && !r.isBest) { toast('وصلت ' + r.m + ' متر'); startGame(); return; }
+    overlay.hidden = false;
+    $('againBtn').focus({ preventScroll: true });
+    if (r.isBest) submitScore();
+  }
+  function startGame(ch) {
+    if (typeof ch === 'string') { mode = ch; challenge = ch !== 'normal'; duoS = []; }
+    audio();
+    show('game');
+    state = 'countdown'; cdT = 3; lastCd = 4;
+    reset();
+    devRun = devGod || devJump > 0;
+    reviveN = 0; adRev = 0; cp = null; lifeMs = 0; $('reviveOv').hidden = true;
+    smoke = []; lostLife = false; boltT = 3;
+    rushT = 60; timeT = 0; goalDone = false; runPw = 0; goalI = Math.floor(Math.random() * GOALS.length); endMsg = '';
+    if (mode === 'duo' && duoS.length >= 2) duoS = [];
+    if (mode === 'one') { shields = 0; noteLives(); updateHud(); }
+    if (mode === 'camel') { veh = vehById('camelv'); car.w = veh.w; car.h = veh.h; car.y = H - 62 - veh.h; turnRate = 14 * (1 + save.up.control * 0.2) * veh.turn; }
+    if (mode === 'night') applyEnv(2); else if (save.env >= 0) applyEnv(save.env); else if (save.env === -2) applyEnv(realZone());
+    if (challenge) pushBanner(modeBanner(), '');
+    if (devJump) { dist = devJump * 30; milestone = Math.floor(devJump / 100); devJump = 0; }
+    overlay.hidden = true; pauseOv.hidden = true;
+  }
+  function pauseGame() {
+    if (state !== 'playing') return;
+    state = 'paused';
+    pauseOv.hidden = false;
+    $('resumeBtn').focus({ preventScroll: true });
+  }
+  function resumeGame() {
+    if (state !== 'paused') return;
+    pauseOv.hidden = true;
+    state = 'countdown'; cdT = 2; lastCd = 3;
+  }
+  function leaveGame(to) {
+    engine(false); ambient(false);
+    if (state === 'playing' || state === 'crashed' || state === 'paused') bankRun();
+    state = 'menu';
+    overlay.hidden = true; pauseOv.hidden = true;
+    show(to);
+  }
+  function nopw() { return mode === 'speed' || mode === 'one' || mode === 'gold'; }
+  function endRun(msg) { endMsg = msg; state = 'crashed'; crashT = 0.55; shake = 0; cleanEnd = true; }
+  function modeBanner() { if (mode === 'goal') return GOALS[goalI].t; if (mode === 'duo') return 'دور اللاعب ' + (duoS.length + 1); return MODE_NAMES[mode] || ''; }
+  function comboMult() { return Math.min(4, 1 + Math.floor(combo / 4)); }
+  function gmul() { return (pw.x5 > 0 ? 5 : pw.double > 0 ? 2 : 1) * comboMult(); }
+  function givePw(k) {
+    runPw++;
+    if (k === 'bomb') { bombQ = true; shake = 10; flash = 0.35; flashColor = '255,120,60'; burst(24, ['#ff7a00', '#f2b705', '#fff3df']); buzz(60); }
+    else if (k === 'heart') { shields = Math.min(5, shields + 2); noteLives(); updateHud(); }
+    else pw[k] = k === 'slow' ? 5 : PW[k].time * (1 + save.up.power * 0.2);
+  }
+  var devGod = false, devJump = 0, devRun = false, reviveN = 0, adRev = 0, lastEarned = 0;
+  var DEFMON = {
+    ads: false, store: false,
+    showRewarded: function (cb) { cb(false); },
+    products: function () { return Promise.resolve([]); },
+    buy: function () { return Promise.resolve(false); },
+    restore: function () { return Promise.resolve([]); },
+    entitlements: function () { return Promise.resolve(null); }
+  };
+  var MON = window.RocksMon || DEFMON;
+  var PRODUCTS = [
+    { id: 'gold_500', t: '500 ذهب', d: 'حزمة ذهب صغيرة' },
+    { id: 'gold_2000', t: '2000 ذهب', d: 'حزمة ذهب متوسطة' },
+    { id: 'gold_10000', t: '10000 ذهب', d: 'حزمة ذهب كبيرة' },
+    { id: 'vip', t: 'VIP', d: 'كل مكافآت الإعلانات تجيك مباشرة بدون مشاهدة' },
+    { id: 'skin_crystal', t: 'سكن كريستال', d: 'سكن حصري ما ينباع بالذهب' }
+  ];
+  function modal(title, nodes) {
+    var d = document.createElement('div'); d.className = 'mdl';
+    d.style.cssText = 'position:fixed;inset:0;z-index:50;background:rgba(12,8,6,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:64px 16px 24px;text-align:center;overflow-y:auto';
+    var h = document.createElement('h2'); h.textContent = title; h.style.cssText = 'margin:0;font-family:var(--font-display);font-weight:400;font-size:2rem;color:var(--gold)';
+    d.appendChild(h);
+    nodes.forEach(function (n) { d.appendChild(n); });
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'mdl-x'; x.textContent = '✕'; x.setAttribute('aria-label', 'إغلاق'); x.onclick = function () { d.remove(); };
+    d.appendChild(x);
+    d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
+    document.body.appendChild(d);
+    return d;
+  }
+  function txt(t) { var p = document.createElement('p'); p.textContent = t; p.style.cssText = 'margin:0;color:#fff3df;line-height:1.7;max-width:300px'; return p; }
+  function dbtn(label, fn, primary) { var b = document.createElement('button'); b.className = 'btn small' + (primary ? '' : ' alt'); b.style.width = 'min(280px,100%)'; b.textContent = label; b.onclick = fn; return b; }
+  function cycleSkin(d) {
+    var list = SKINS.filter(function (k) { return save.owned.indexOf(k.id) >= 0; });
+    if (list.length < 2) { toast('ما عندك إلا سكن وحد. اشتري من المتجر'); return; }
+    var i = 0;
+    list.forEach(function (k, n) { if (k.id === save.skin) i = n; });
+    save.skin = list[(i + d + list.length) % list.length].id;
+    persist(); paintMenu(); SFX.tick();
+  }
+  $('skinPrev').addEventListener('click', function () { cycleSkin(-1); });
+  $('skinNext').addEventListener('click', function () { cycleSkin(1); });
+  $('aboutBtn').addEventListener('click', function () {
+    modal('عن اللعبة', [txt('تفادي الصخور: لعبة سباق في الصحراء. تفادى العقبات، اجمع الذهب، وكسّر رقمك القياسي.'), txt('تم تطويرها بواسطة عبود. شكراً لكل من لعبها.')]);
+  });
+  function applyPads() { [$('padL'), $('padR')].forEach(function (b) { b.style.minHeight = [56, 76, 100][save.padSize] + 'px'; }); }
+  applyPads();
+  if (save.qual === 1) ql = 0;
+  function openSettings() {
+    var nodes = [];
+    function mk(lab, fn) { var b = dbtn('', function () { fn(); b.textContent = lab(); }); b.textContent = lab(); nodes.push(b); }
+    mk(function () { return 'الصوت: ' + (save.mute ? 'مطفي' : 'شغال'); }, function () { save.mute = !save.mute; persist(); muteLabels(); });
+    mk(function () { return 'الاهتزاز: ' + (save.haptic === false ? 'مطفي' : 'شغال'); }, function () { save.haptic = save.haptic === false; persist(); if (save.haptic) buzz(40); });
+    mk(function () { return 'حساسية السحب: ' + ['منخفضة', 'عادية', 'عالية'][save.sens]; }, function () { save.sens = (save.sens + 1) % 3; persist(); });
+    mk(function () { return 'حجم الأزرار: ' + ['صغير', 'عادي', 'كبير'][save.padSize]; }, function () { save.padSize = (save.padSize + 1) % 3; persist(); applyPads(); });
+    mk(function () { return 'إعادة فورية: ' + (save.quick ? 'شغالة' : 'مطفية'); }, function () { save.quick = !save.quick; persist(); });
+    mk(function () { return 'الجودة: ' + ['تلقائية', 'منخفضة', 'عالية'][save.qual]; }, function () { save.qual = (save.qual + 1) % 3; ql = save.qual === 1 ? 0 : 2; fBad = 0; persist(); resize(); });
+    mk(function () { return 'عمى الألوان: ' + (save.a11y.cb ? 'شغال' : 'مطفي'); }, function () { save.a11y.cb = !save.a11y.cb; persist(); });
+    mk(function () { return 'حجم الخط: ' + ['عادي', 'كبير', 'أكبر'][save.a11y.font]; }, function () { save.a11y.font = (save.a11y.font + 1) % 3; persist(); applyA11y(); });
+    mk(function () { return 'وضع اليد الواحدة: ' + ['مطفي', 'يمين', 'يسار'][save.a11y.hand]; }, function () { save.a11y.hand = (save.a11y.hand + 1) % 3; persist(); applyA11y(); });
+    mk(function () { return 'تقليل الحركة: ' + (save.a11y.calm ? 'شغال' : 'مطفي'); }, function () { save.a11y.calm = !save.a11y.calm; persist(); applyA11y(); });
+    mk(function () { return 'الشكل: ' + ['كلاسيكي', 'عصري', 'رياضي'][save.ui]; }, function () { save.ui = (save.ui + 1) % 3; persist(); applyUi(); });
+    mk(function () { return save.lang === 'en' ? 'Language: English' : 'اللغة: العربية'; }, function () { save.lang = save.lang === 'en' ? 'ar' : 'en'; persist(); try { location.reload(); } catch (e) {} });
+    nodes.push(txt('الجودة التلقائية تنزّل المؤثرات لوحدها لو الجهاز بدأ يتقطّع.'));
+    nodes.push(txt('الإعادة الفورية تبدأ جولة جديدة بعد الخسارة بدون شاشة النهاية، إلا لو كسرت رقمك.'));
+    var codeRow = document.createElement('div');
+    codeRow.style.cssText = 'display:flex;gap:8px;width:min(280px,100%)';
+    var codeIn = document.createElement('input');
+    codeIn.type = 'text'; codeIn.autocomplete = 'off'; codeIn.placeholder = 'خانة الأكواد';
+    codeIn.setAttribute('aria-label', 'خانة الأكواد');
+    codeIn.style.cssText = 'flex:1;min-width:0;background:var(--panel);color:var(--paper);border:0;border-radius:10px;padding:10px 12px;font:inherit;box-shadow:inset 0 0 0 2px var(--line);user-select:text;-webkit-user-select:text';
+    var codeGo = document.createElement('button');
+    codeGo.className = 'btn small'; codeGo.type = 'button'; codeGo.textContent = 'تفعيل';
+    function runCode() {
+      var v = codeIn.value.replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x660; }).replace(/\s+/g, ' ').trim().toUpperCase();
+      codeIn.value = '';
+      if (Object.prototype.hasOwnProperty.call(CODES, v)) { CODES[v](); } else { toast('الكود غلط'); }
+    }
+    codeGo.onclick = runCode;
+    codeIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runCode(); } });
+    codeRow.appendChild(codeIn); codeRow.appendChild(codeGo); nodes.push(codeRow);
+    var sm;
+    nodes.push(dbtn('إعادة اللعبة من البداية', function () {
+      var cm = modal('تأكيد الحذف', [
+        txt('بيتحذف كل شي: الذهب والسكنات والمركبات والترقيات والإنجازات والمستوى وأفضل جولاتك. ما تقدر ترجعه.'),
+        dbtn('نعم، احذف كل شي', function () {
+          try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-s'); localStorage.removeItem('rocks-best'); } catch (e) {}
+          save = loadSave();
+          if (curEvent()) save.owned.push('festive');
+          persist(); ql = 2; applyPads(); muteLabels(); refreshWallet(); paintMenu(); applyMenuTheme(); applyUi(); applyA11y();
+          if (document.documentElement.lang === 'en') { try { location.reload(); } catch (e) {} }
+          cm.remove(); sm.remove(); toast('رجعت اللعبة من البداية');
+        }, true)
+      ]);
+    }));
+    sm = modal('الإعدادات', nodes);
+  }
+  var CODE_CD = 90 * 60000;
+  function once(key, fn, cd) {
+    cd = CODE_CD;
+    return function () {
+      if (cd) {
+        var now = Date.now(), last = save.codeT[key] || 0;
+        if (last > now) last = 0;
+        if (now - last < cd) {
+          var left = Math.ceil((cd - (now - last)) / 60000);
+          toast('الكود في كول داون. ارجع بعد ' + (left >= 60 ? Math.floor(left / 60) + ' ساعة ' : '') + (left % 60 ? left % 60 + ' دقيقة' : '')); return;
+        }
+        save.codeT[key] = now;
+      }
+      save.codes[key] = true; fn(); persist(); refreshWallet(); paintMenu(); SFX.life(); buzz(40);
+    };
+  }
+  function vehCode(key, id) {
+    return once(key, function () {
+      if (save.ownedV.indexOf(id) < 0) save.ownedV.push(id);
+      save.vehicle = id; toast(vehById(id).hide ? 'لقيت المركبة السرية: ' + vehById(id).name : 'انفتحت مركبة: ' + vehById(id).name);
+    });
+  }
+  function skinCode(key, id) {
+    return once(key, function () {
+      if (save.owned.indexOf(id) < 0) save.owned.push(id);
+      save.skin = id; toast('انفتح سكن ' + skinById(id).name);
+    });
+  }
+  function secretSkin(id) {
+    if (save.owned.indexOf(id) >= 0) return;
+    save.owned.push(id); persist(); SFX.life(); buzz(80);
+    announce('سكن سري: ' + skinById(id).name, '');
+  }
+  var CODES = {
+    'FORMULA': vehCode('FORMULA', 'formula'),
+    'SKYBLUE': skinCode('SKYBLUE', 'skyblue'),
+    'MIDNIGHT': skinCode('MIDNIGHT', 'midnight'),
+    'PHARAOH': skinCode('PHARAOH', 'pharaoh'),
+    'SEA': skinCode('SEA', 'sea'),
+    'OLIVE': skinCode('OLIVE', 'olive'),
+    'NIGHT': skinCode('NIGHT', 'night'),
+    'PEARL': skinCode('PEARL', 'pearl'),
+    'GOLD': skinCode('GOLD', 'gold'),
+    'ROYAL': skinCode('ROYAL', 'royal'),
+    'NEON': skinCode('NEON', 'neon'),
+    'MIRAGE': skinCode('MIRAGE', 'secret'),
+    'GHOST': skinCode('GHOST', 'ghost'),
+    'VOLCANO': skinCode('VOLCANO', 'volcano'),
+    'ICE': skinCode('ICE', 'ice'),
+    'LUCKY': once('LUCKY', function () {
+      var t = new Date().toDateString();
+      if (save.luckyDay === t) { toast('استخدمته اليوم'); return; }
+      save.luckyDay = t; save.wheelDay = ''; toast('لفة مجانية إضافية!');
+    }),
+    'SNAP': once('SNAP', function () {
+      var left = Object.keys(EXCL).map(function (k) { return EXCL[k]; }).filter(function (h) { return save.colors.indexOf(h) < 0; }), n = 0;
+      while (left.length && n < 3) { var h = left.splice(Math.floor(Math.random() * left.length), 1)[0]; save.colors.push(h); if (save.stripes.indexOf(h) < 0) save.stripes.push(h); n++; }
+      toast(n ? 'فتحت ألوان حصرية: ' + n : 'ما فيه ألوان حصرية جديدة');
+    }),
+    'JEEP': vehCode('JEEP', 'jeep'),
+    'TRUCK': vehCode('TRUCK', 'truck'),
+    'BIKE': vehCode('BIKE', 'bike'),
+    'SPORT': vehCode('SPORT', 'sport'),
+    'GARAGE': once('GARAGE', function () {
+      VEHICLES.forEach(function (k) { if (!k.hide && save.ownedV.indexOf(k.id) < 0) save.ownedV.push(k.id); });
+      toast('انفتحت كل المركبات');
+    }),
+    'ABOOD 3MK': function () { devPanel(); },
+    'ADTEST': function () { MON = (MON === TESTMON) ? (window.RocksMon || DEFMON) : TESTMON; toast(MON === TESTMON ? 'وضع الإعلانات التجريبي: شغال' : 'وضع الإعلانات التجريبي: مطفي'); },
+    'GOLD500': once('GOLD500', function () { save.wallet += 500; toast('+500 ذهب'); }),
+    'CAMEL': once('CAMEL', function () {
+      if (save.ownedV.indexOf('camelv') < 0) save.ownedV.push('camelv');
+      save.vehicle = 'camelv'; toast('انفتح الجمل السريع وركبته');
+    }),
+    'RAINBOW': once('RAINBOW', function () {
+      if (save.owned.indexOf('rainbow') < 0) save.owned.push('rainbow');
+      save.skin = 'rainbow'; toast('انفتح سكن قوس قزح الحصري');
+    }),
+    'EID': once('EID', function () {
+      if (save.owned.indexOf('festive') < 0) save.owned.push('festive');
+      toast('انفتح السكن الاحتفالي');
+    }),
+    'ABOOD': once('ABOOD', function () {
+      if (save.owned.indexOf('abood') < 0) save.owned.push('abood');
+      save.skin = 'abood'; toast('انفتح سكن عبود الخاص');
+    }),
+    'XP1000': once('XP1000', function () {
+      var l0 = lvlOf(save.xp); save.xp += 1000; var l1 = lvlOf(save.xp);
+      for (var l = l0 + 1; l <= l1; l++) save.wallet += 25 * l;
+      toast('+1000 خبرة. مستواك ' + l1);
+    }),
+  };
+  function openHist() {
+    var nodes = save.hist.length ? save.hist.map(function (h, i) {
+      var d = new Date(h.t);
+      return txt((i + 1) + '. ' + h.m + ' متر · ' + d.toLocaleDateString('ar') + ' ' + d.toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' }));
+    }) : [txt('ما لعبت جولات بعد.')];
+    modal('أفضل جولاتك', nodes);
+  }
+  function previewCar(skinId, vehId) {
+    var sk = skinById(skinId), vh = vehById(vehId), cv = document.createElement('canvas');
+    cv.width = 200; cv.height = 300; cv.style.cssText = 'border-radius:14px;box-shadow:0 0 0 2px var(--sand-dark)';
+    var d = modal(sk.name + ' · ' + vh.name, [cv]), c = cv.getContext('2d'), t0 = performance.now();
+    (function loop(t) {
+      if (!d.isConnected) return;
+      var e = (t - t0) / 1000, sw = Math.sin(e * 1.6) * 34;
+      c.fillStyle = '#26262e'; c.fillRect(0, 0, 200, 300); c.fillStyle = '#e9e1cf';
+      for (var y = -1; y < 6; y++) { var yy = y * 70 + (e * 160 % 70); c.fillRect(66, yy, 4, 36); c.fillRect(130, yy, 4, 36); }
+      c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(100 + sw, 235 - vh.h / 2, vh.w * 0.62, vh.h * 0.52, 0, 0, 7); c.fill();
+      drawCarOn(c, 100 + sw, 230 - vh.h, vh.w, vh.h, sk, Math.cos(e * 1.6) * 0.1, 1, vh.id);
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+  /* ================= ألوان القائمة الرئيسية ================= */
+  var MCOL = { black: { n: 'أسود', c: '#0d0d10' }, gold: { n: 'ذهبي', c: '#f2b705' }, white: { n: 'أبيض', c: '#f4f1ea' }, gray: { n: 'رصاصي', c: '#6b6e75' } };
+  function hx(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function toHex(a) { return '#' + a.map(function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
+  function mixc(a, b, t) { var x = hx(a), y = hx(b); return toHex([0, 1, 2].map(function (i) { return x[i] + (y[i] - x[i]) * t; })); }
+  function lumOf(h) { var c = hx(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function onC(h) { return lumOf(h) > 0.35 ? '#1b1410' : '#fff3df'; }
+  function themeVals(bgK, acK) {
+    var bg = MCOL[bgK] ? MCOL[bgK].c : '#1b1410', ac = MCOL[acK] ? MCOL[acK].c : '#e0482f', fg = onC(bg);
+    var diff = Math.abs(lumOf(ac) - lumOf(bg));
+    return { bg: bg, fg: fg, btn: diff < 0.12 ? fg : ac, title: diff < 0.2 ? fg : ac, muted: mixc(bg, fg, 0.7), panel: mixc(bg, fg, 0.14) };
+  }
+  function menuThemeCss(bgK, acK) {
+    var v = themeVals(bgK, acK), bs = mixc(v.btn, '#000000', 0.35), as = mixc(v.bg, '#000000', 0.45);
+    return ':root{--ink:' + v.bg + ';--paper:' + v.fg + ';--muted:' + v.muted + ';--panel:' + v.panel + ';--panel-2:' + mixc(v.bg, v.fg, 0.22) + ';--line:' + mixc(v.bg, v.fg, 0.28) + ';color-scheme:' + (lumOf(v.bg) > 0.35 ? 'light' : 'dark') + '}'
+      + 'body{background:' + v.bg + ';color:' + v.fg + '}'
+      + '.screen h1,.screen h2{color:' + v.title + '}'
+      + '.btn{background:' + v.btn + ';color:' + onC(v.btn) + ';box-shadow:0 4px 0 ' + bs + '}'
+      + '.btn.alt{background:' + v.panel + ';color:' + v.fg + ';box-shadow:0 4px 0 ' + as + '}'
+      + '#screenMenu{background:' + v.bg + ';color:' + v.fg + ';border-radius:16px;padding:12px}'
+      + '#screenMenu h1{color:' + v.title + ';text-shadow:0 4px 0 ' + mixc(v.title, v.bg, 0.6) + '}'
+      + '#screenMenu .tag,#screenMenu .bestline,#screenMenu .carname{color:' + v.muted + '}'
+      + '#screenMenu .btn{background:' + v.btn + ';color:' + onC(v.btn) + ';box-shadow:0 4px 0 ' + bs + '}'
+      + '#screenMenu .btn:active{box-shadow:0 1px 0 ' + bs + '}'
+      + '#screenMenu .btn.alt{background:' + v.panel + ';color:' + v.fg + ';box-shadow:0 4px 0 ' + as + '}'
+      + '#screenMenu .btn.alt:active{box-shadow:0 1px 0 ' + as + '}'
+      + '#screenMenu .wallet{background:' + v.panel + ';color:' + v.title + ';box-shadow:inset 0 0 0 2px ' + mixc(v.bg, v.fg, 0.25) + '}'
+      + '.mdl{background:' + v.bg + ' !important;color:' + v.fg + '}'
+      + '.mdl h2{color:' + v.title + ' !important}'
+      + '.mdl p{color:' + v.fg + ' !important}'
+      + '.mdl .btn{background:' + v.btn + ';color:' + onC(v.btn) + ';box-shadow:0 4px 0 ' + bs + '}'
+      + '.mdl .btn.alt{background:' + v.panel + ';color:' + v.fg + ';box-shadow:0 4px 0 ' + as + '}';
+  }
+  function applyMenuTheme() {
+    var st = $('menuThemeStyle');
+    if (!st) { st = document.createElement('style'); st.id = 'menuThemeStyle'; document.head.appendChild(st); }
+    st.textContent = (save.menuBg || save.menuAc) ? menuThemeCss(save.menuBg, save.menuAc) : '';
+  }
+  function openMenuColors() {
+    var prev = document.createElement('div');
+    prev.style.cssText = 'width:min(280px,100%);box-sizing:border-box;padding:14px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px';
+    var pt = document.createElement('div'); pt.textContent = 'تفادي الصخور'; pt.style.cssText = 'font-family:var(--font-display);font-size:1.7rem;line-height:1';
+    var pb = document.createElement('div'); pb.textContent = 'العب'; pb.style.cssText = 'font-family:var(--font-display);font-size:1.2rem;padding:6px 28px;border-radius:8px';
+    prev.appendChild(pt); prev.appendChild(pb);
+    var rows = [];
+    function paint() {
+      var v = themeVals(save.menuBg, save.menuAc);
+      prev.style.background = v.bg; pt.style.color = v.title; pb.style.background = v.btn; pb.style.color = onC(v.btn);
+      rows.forEach(function (r) { r(); });
+    }
+    function row(label, key) {
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;width:min(300px,100%)';
+      var lb = txt(label); lb.style.fontWeight = '700';
+      var line = document.createElement('div'); line.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;justify-content:center';
+      var opts = [{ k: '', n: 'الأصلي' }].concat(Object.keys(MCOL).map(function (k) { return { k: k, n: MCOL[k].n }; })), btns = [];
+      opts.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn alt small';
+        var c = o.k ? MCOL[o.k].c : '#3a2b20';
+        b.style.background = c; b.style.color = onC(c);
+        b.onclick = function () { save[key] = o.k; persist(); applyMenuTheme(); paint(); };
+        line.appendChild(b); btns.push([b, o]);
+      });
+      rows.push(function () { btns.forEach(function (p) { var on = save[key] === p[1].k; p[0].textContent = (on ? '✓ ' : '') + p[1].n; p[0].style.outline = on ? '3px solid #f2b705' : 'none'; }); });
+      wrap.appendChild(lb); wrap.appendChild(line);
+      return wrap;
+    }
+    var keys = Object.keys(MCOL);
+    var nodes = [txt('اختر لون الخلفية ولون الأزرار والعنوان، وامزج بينهم زي ما تبي.'), prev,
+      row('لون الخلفية', 'menuBg'), row('لون الأزرار والعنوان', 'menuAc'),
+      dbtn('مزج عشوائي', function () {
+        var a = keys[Math.floor(Math.random() * keys.length)], b;
+        do { b = keys[Math.floor(Math.random() * keys.length)]; } while (b === a);
+        save.menuBg = a; save.menuAc = b; persist(); applyMenuTheme(); paint(); SFX.tick();
+      })];
+    modal('ألوان القائمة', nodes);
+    paint();
+  }
+  $('themeBtn').addEventListener('click', openMenuColors);
+  applyMenuTheme();
+  function realZone() { var h = new Date().getHours(); return h < 5 ? 7 : h < 7 ? 8 : h < 11 ? 0 : h < 16 ? 9 : h < 20 ? 1 : 2; }
+  function openEnv() {
+    var m, nodes = [txt('اختر الجو اللي تبي تلعب فيه. «تلقائي» يتغير لوحده بعد كل نفق.')];
+    var opts = [{ i: -1, n: 'تلقائي' }, { i: -2, n: 'وقتي (حسب ساعتك)' }];
+    BIOMES.forEach(function (b, i) { opts.push({ i: i, n: b.name }); });
+    opts.forEach(function (o) {
+      nodes.push(dbtn((save.env === o.i ? '✓ ' : '') + o.n, function () {
+        save.env = o.i; persist(); m.remove(); toast('البيئة: ' + o.n);
+      }, save.env === o.i));
+    });
+    m = modal('البيئة', nodes);
+  }
+  $('envBtn').addEventListener('click', openEnv);
+  $('settingsBtn').addEventListener('click', openSettings);
+  var LVR = { 3: { c: LVC[3], t: '🎨 لون حصري' }, 5: { s: 'sunset', t: '🚗 سكن غروب' }, 7: { c: LVC[7], t: '🎨 لون حصري' }, 10: { s: 'emerald', t: '🚗 سكن زمرد' } };
+  function claimLevelExtras() {
+    var l = lvlOf(save.xp), got = false;
+    Object.keys(LVR).forEach(function (k) {
+      var r = LVR[k]; if (+k > l) return;
+      if (r.c) { if (save.colors.indexOf(r.c) < 0) { save.colors.push(r.c); got = true; } if (save.stripes.indexOf(r.c) < 0) save.stripes.push(r.c); }
+      if (r.s && save.owned.indexOf(r.s) < 0) { save.owned.push(r.s); got = true; }
+    });
+    if (got) persist();
+  }
+  function openRewards() {
+    var l = lvlOf(save.xp), nodes = [txt('مستواك ' + l + ' (' + titleOf(l) + '). كل مستوى جديد يعطيك ذهب، وبعض المستويات فيها جوائز خاصة.')];
+    for (var n = 2; n <= Math.max(12, l + 6); n++) {
+      var r = LVR[n], row = document.createElement('div');
+      row.style.cssText = 'width:min(300px,100%);display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:var(--panel);box-shadow:inset 0 0 0 2px ' + (n === l + 1 ? 'var(--gold)' : 'var(--line)') + ';opacity:' + (n <= l ? '.55' : '1');
+      var a = document.createElement('span'); a.textContent = (n <= l ? '✓ ' : '') + 'مستوى ' + n;
+      var b = document.createElement('span'); b.textContent = '+' + 25 * n + ' ذهب' + (r ? ' · ' + r.t : '');
+      row.appendChild(a); row.appendChild(b); nodes.push(row);
+    }
+    modal('مسار المكافآت', nodes);
+  }
+  function openMore() {
+    var m, items = [['⚙️ الإعدادات', 'settingsBtn'], ['📖 كيف تلعب', 'howBtn'], ['📊 أفضل جولاتك', 'histBtn'], ['🖌️ ألوان القائمة', 'themeBtn'], ['ℹ️ عن اللعبة', 'aboutBtn']];
+    var nodes = [dbtn('🎁 مسار المكافآت', function () { m.remove(); openRewards(); })].concat(items.map(function (it) { return dbtn(it[0], function () { m.remove(); $(it[1]).click(); }); }));
+    m = modal('المزيد', nodes);
+  }
+  $('moreBtn').addEventListener('click', openMore);
+  $('histBtn').addEventListener('click', openHist);
+  $('shopBody').addEventListener('click', function (e) {
+    var c = e.target.closest('canvas[data-skin],canvas[data-veh]');
+    if (c) previewCar(c.getAttribute('data-skin') || save.skin, c.getAttribute('data-veh') || save.vehicle);
+  });
+  function secretAch(id) {
+    if (save.ach[id]) return false;
+    var a = ACH.filter(function (x) { return x.id === id; })[0]; if (!a) return false;
+    save.ach[id] = true; save.wallet += a.reward; persist(); refreshWallet(); SFX.life(); buzz(60);
+    toast('إنجاز مخفي: ' + a.name + ' +' + a.reward); return true;
+  }
+  function tapN(el, n, gap, fn) {
+    var c = 0, t = 0;
+    el.addEventListener('pointerdown', function () { var now = Date.now(); c = (now - t < gap) ? c + 1 : 1; t = now; if (c === n) fn(); });
+  }
+  tapN($('menuCar'), 10, 500, function () { SFX.life(); buzz(80); if (!secretAch('horn')) toast('بيييب 🚗'); });
+  function runCamel(gold) {
+    if (!document.getElementById('camelStyle')) {
+      var st = document.createElement('style'); st.id = 'camelStyle';
+      st.textContent = '@keyframes cmlw{0%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}100%{transform:rotate(26deg)}}@keyframes cmlb{from{transform:translateY(0)}to{transform:translateY(-4px)}}.cml .lg{transform-box:fill-box;transform-origin:50% 0%;animation:cmlw .7s ease-in-out infinite}.cml .lg.b{animation-delay:-.35s}.cml .cb{animation:cmlb .35s ease-in-out infinite alternate}';
+      document.head.appendChild(st);
+    }
+    var e = document.createElement('div'); e.className = 'cml';
+    e.innerHTML = '<svg viewBox="0 0 160 110" width="150" height="103" xmlns="http://www.w3.org/2000/svg">'
+      + '<g class="lg b"><line x1="50" y1="62" x2="50" y2="100" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/></g>'
+      + '<g class="lg b"><line x1="102" y1="62" x2="102" y2="100" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/></g>'
+      + '<g class="cb">'
+      + '<line x1="28" y1="48" x2="16" y2="68" stroke="#a8743a" stroke-width="4" stroke-linecap="round"/>'
+      + '<ellipse cx="70" cy="52" rx="46" ry="20" fill="#c8934f"/>'
+      + '<circle cx="54" cy="34" r="14" fill="#c8934f"/><circle cx="86" cy="36" r="12" fill="#c8934f"/>'
+      + '<path d="M108 46 Q124 40 126 20" stroke="#c8934f" stroke-width="13" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="134" cy="17" rx="15" ry="9" fill="#c8934f" transform="rotate(12 134 17)"/>'
+      + '<circle cx="134" cy="14" r="2.2" fill="#1b1410"/><ellipse cx="146" cy="20" rx="4" ry="3" fill="#a8743a"/>'
+      + '</g>'
+      + '<g class="lg"><line x1="38" y1="62" x2="38" y2="100" stroke="#a8743a" stroke-width="7" stroke-linecap="round"/></g>'
+      + '<g class="lg"><line x1="90" y1="62" x2="90" y2="100" stroke="#a8743a" stroke-width="7" stroke-linecap="round"/></g>'
+      + '</svg>';
+    e.style.cssText = 'position:fixed;bottom:70px;left:-170px;z-index:60;transition:left 5s linear;pointer-events:none';
+    if (gold) { e.innerHTML = e.innerHTML.replace(/#c8934f/g, '#ffd24a').replace(/#a8743a/g, '#e0a800').replace(/#8a5a2b/g, '#b88600'); e.style.filter = 'drop-shadow(0 0 8px #ffd24a)'; }
+    document.body.appendChild(e);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.left = (window.innerWidth + 20) + 'px'; }); });
+    setTimeout(function () { e.remove(); }, 5400); secretAch(gold ? 'gcamel' : 'camel');
+  }
+  tapN($('menuBest').parentNode, 5, 600, function () { runCamel(false); });
+  tapN($('menuBest').parentNode, 15, 600, function () { runCamel(true); });
+  function starRain() {
+    if (!document.getElementById('starStyle')) { var st = document.createElement('style'); st.id = 'starStyle'; st.textContent = '@keyframes starfall{from{transform:translateY(-30px) rotate(0);opacity:1}to{transform:translateY(105vh) rotate(360deg);opacity:0}}'; document.head.appendChild(st); }
+    for (var i = 0; i < 26; i++) {
+      var d = document.createElement('div'); d.textContent = '⭐';
+      d.style.cssText = 'position:fixed;top:0;left:' + Math.round(Math.random() * 95) + '%;font-size:' + (16 + Math.round(Math.random() * 18)) + 'px;z-index:60;pointer-events:none;animation:starfall ' + (2 + Math.random() * 1.8).toFixed(2) + 's linear ' + (Math.random() * 1.2).toFixed(2) + 's forwards';
+      document.body.appendChild(d); (function (n) { setTimeout(function () { n.remove(); }, 5200); })(d);
+    }
+    secretAch('stars');
+  }
+  tapN($('menuLevel'), 7, 500, starRain);
+  function applyCustom(hex) {
+    var cs = SKINS.filter(function (k) { return k.id === 'custom'; })[0];
+    cs.body = hex; cs.dark = mixc(hex, '#000000', 0.3); cs.stripe = save.stripe || '#fff3df';
+  }
+  if (save.color || save.stripe) { applyCustom(save.color || '#e0482f'); if (save.owned.indexOf('custom') < 0) save.owned.push('custom'); }
+  function openColors() {
+    var m;
+    function grid(kind) {
+      var g = document.createElement('div'), body = kind === 'body', list = body ? save.colors : save.stripes, cur = body ? save.color : save.stripe;
+      g.style.cssText = 'display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:min(320px,100%);direction:ltr';
+      (body ? ALLC : [''].concat(ALLC)).forEach(function (hex) {
+        var b = document.createElement('button'), shown = hex || '#fff3df', own = !hex || list.indexOf(hex) >= 0, on = save.skin === 'custom' && cur === hex;
+        b.type = 'button'; b.setAttribute('aria-label', hex ? 'لون ' + hex : 'الافتراضي');
+        b.style.cssText = 'aspect-ratio:1;border-radius:50%;border:3px solid ' + (on ? '#fff3df' : 'rgba(255,255,255,.25)') + ';background:' + shown + ';cursor:pointer;font-size:1rem;color:' + onC(shown) + ';padding:0';
+        b.textContent = on ? '✓' : own ? '' : '🔒';
+        b.onclick = function () {
+          if (!own) {
+            if (ALLC.indexOf(hex) >= PALETTE.length) { toast('لون حصري: يُفتح بإنجاز أو مستوى'); return; }
+            if (save.wallet < COLOR_PRICE) { toast('ما يكفي ذهبك. اللون بـ ' + COLOR_PRICE); return; }
+            save.wallet -= COLOR_PRICE; list.push(hex);
+          }
+          if (body) save.color = hex; else save.stripe = hex;
+          applyCustom(save.color || '#e0482f');
+          if (save.owned.indexOf('custom') < 0) save.owned.push('custom');
+          save.skin = 'custom'; persist(); refreshWallet(); paintMenu(); SFX.tick(); m.remove(); openColors();
+        };
+        g.appendChild(b);
+      });
+      return g;
+    }
+    m = modal('ألوان السيارة', [txt('كل لون بـ ' + COLOR_PRICE + ' ذهب، ويبقى لك. ذهبك: ' + save.wallet), txt('لون الجسم'), grid('body'), txt('لون الخطوط (الأول مجاني)'), grid('stripe'), txt('🔒 = ما اشتريته بعد. اضغط عليه عشان تشتريه أو تركّبه.')]);
+  }
+  $('colorBtn').addEventListener('click', openColors);
+  var smoke = [], smokeT = 0, lostLife = false, boltT = 3;
+  var EN = {"أفضل جولاتك": "Best runs", "أفضل مسافة:": "Best distance:", "ألوان القائمة": "Menu colors", "إيقاف مؤقت": "Paused", "إيقاف": "Pause", "الأعمار": "Lives", "الإعدادات": "Settings", "الإنجازات": "Achievements", "البيئة": "Environment", "التالي": "Next", "الترتيب": "Leaderboard", "الترقيات": "Upgrades", "الذهب": "Gold", "السابق": "Back", "السكنات": "Skins", "العب مرة ثانية": "Play again", "العب": "Play", "القائمة": "Menu", "المتجر": "Shop", "المركبات": "Vehicles", "المسافة": "Distance", "تخطي": "Skip", "تفادي الصخور": "Rock Dodge", "حفظ": "Save", "رجوع": "Back", "شارك نتيجتك": "Share result", "عن اللعبة": "About", "كمّل": "Resume", "كيف تلعب": "How to play", "متر": "m", "ألوان السيارة": "Car colors", "الأكواد": "Codes", "انتبه من الحواف، لو خبطتها تنتهي الجولة": "Watch the edges, hitting them ends the run", "المستوى": "Level", "خبرة": "XP", "ذهب": "gold", "تصادمت!": "Crashed!", "نفق!": "Tunnel!", "رقم قياسي جديد!": "New record!", "قربت من رقمك!": "Close to your record!", "صندوق مفاجآت!": "Mystery box!", "+1 عمر": "+1 life", "عمر إضافي": "Extra life", "باقي": "left", "وقت البداية": "Start time", "تلقائي": "Auto", "عشوائي": "Random", "الصوت": "Sound", "شغال": "On", "مطفي": "Off", "الاهتزاز": "Vibration", "حساسية السحب": "Swipe sensitivity", "منخفضة": "Low", "عادية": "Normal", "عالية": "High", "حجم الأزرار": "Button size", "صغير": "Small", "كبير": "Large", "إعادة فورية": "Instant restart", "شغالة": "On", "مطفية": "Off", "الجودة": "Quality", "تلقائية": "Auto", "إعادة اللعبة من البداية": "Reset game", "نعم، احذف كل شي": "Yes, delete everything", "تأكيد الحذف": "Confirm delete", "إغلاق": "Close", "تفعيل": "Redeem", "كود غلط": "Wrong code", "تم تفعيل الكود": "Code redeemed", "انتظر": "Wait", "ثانية": "sec", "اللغة": "Language", "الصباح": "Morning", "غروب الشمس": "Sunset", "الليل": "Night", "الجبال": "Mountains", "الساحل": "Coast", "عاصفة رمل": "Sandstorm", "ضباب": "Fog", "نص الليل": "Midnight", "الفجر": "Dawn", "الظهر الحار": "Hot noon", "مطر": "Rain", "تباطؤ": "Slow", "مغناطيس": "Magnet", "اندفاع": "Boost", "ذهب ×2": "Gold ×2", "ذهب ×5": "Gold ×5", "انفجار": "Blast", "قلب": "Heart", "ناري": "Fire", "بحري": "Sea", "زيتوني": "Olive", "ليلي": "Dark", "لؤلؤي": "Pearl", "ذهبي": "Golden", "ملكي": "Royal", "نيون": "Neon", "احتفالي": "Festive", "لوني": "Mine", "سراب": "Mirage", "عبود": "Abood", "قوس قزح": "Rainbow", "سيارة": "Car", "دباب": "Bike", "شاحنة": "Truck", "جيب": "Jeep", "جمل سريع": "Fast camel", "استخدم": "Use", "مستخدم": "In use", "اشتري": "Buy", "السائق والملصقات": "Driver & stickers", "السائق": "Driver", "الملصق": "Sticker", "بدون": "None", "غترة بيضاء": "White ghutra", "شماغ أحمر": "Red shemagh", "قبعة": "Cap", "خوذة": "Helmet", "نجمة": "Star", "برق": "Bolt", "رقم 7": "Number 7", "لهب": "Flame", "لون الجسم": "Body color", "لون الخطوط (الأول مجاني)": "Stripe color (first is free)", "مركبتك": "Your vehicle", "أفضل": "Best", "ذهب لكل قطعة": "gold per coin", "ذهب، ويبقى لك. ذهبك:": "gold and stays yours. Your gold:", "كل لون بـ": "Each color costs", "في كل جولة": "every run", "م مقابل": "m vs", "متر في لعبة تفادي الصخور! تقدر تكسر رقمي؟": "m in Rock Dodge! Can you beat my record?", "متر. الأفضل عندك": "m. Your best is", "متر. خبرة +": "m. XP +", "من 5": "of 5", "% مدة": "% duration", "+1000 خبرة. مستواك": "+1000 XP. Your level is", ". ربحت:": ". You earned:", "وصلت!": "You made it!", "وصلت": "You reached", "دقيقة": "min", "درع": "Shield", "دروع": "shields", "أقصى مستوى": "Max level", "مستخدمة": "In use", "أبيض": "White", "أسطورة": "Legend", "أسود": "Black", "رصاصي": "Gray", "أصغر حجم وتحويل أسرع بـ 50%": "Smallest size, 50% faster lane changes", "أكمل جولة وحدة": "Finish one run", "ألف متر": "1000 meters", "أول جولة": "First run", "إعادة فورية:": "Instant restart:", "إنجاز مخفي:": "Hidden achievement:", "إنجاز:": "Achievement:", "ابدأ اللعب": "Start playing", "ابدأ من": "Start from", "اجمع 30 ذهب": "Collect 30 gold", "اجمع 50 قطعة ذهب في المجموع": "Collect 50 coins in total", "اجمع 500 قطعة ذهب في المجموع": "Collect 500 coins in total", "اجمع الذهب": "Collect gold", "احصل على 5 أعمار بنفس الوقت": "Have 5 lives at once", "اختر الجو اللي تبي تلعب فيه. «تلقائي» يتغير لوحده بعد كل نفق.": "Pick the weather to play in. \"Auto\" changes by itself after each tunnel.", "اختر لون الخلفية ولون الأزرار والعنوان، وامزج بينهم زي ما تبي.": "Pick the background, button and title colors, and mix them however you like.", "ارفع ترقية لأعلى مستوى": "Max out an upgrade", "اسمك في الترتيب": "Your name on the leaderboard", "اسمك": "Your name", "اكتب الكود": "Enter code", "اشتر أول ترقية": "Buy your first upgrade", "اشتر مركبة جديدة": "Buy a new vehicle", "اشتريت سكن": "You bought skin", "اشتريت": "You bought", "اضغط على الصورة مطوّلاً عشان تحفظها": "Long-press the image to save it", "اضغط على يمين الشاشة أو يسارها، أو اسحب بإصبعك. تقدر تستخدم الأزرار اللي تحت. في الكمبيوتر استخدم الأسهم.": "Tap the right or left side of the screen, or swipe. You can use the buttons below. On a computer use the arrow keys.", "اقطع 800 متر": "Drive 800 meters", "اكتب اسمك أول": "Enter your name first", "اكتب اسمك واضغط حفظ عشان تدخل الترتيب.": "Enter your name and press Save to join the leaderboard.", "الأزرار معكوسة!": "Controls reversed!", "الأساسي": "Basic", "الأصلي": "Original", "الأطوار": "Modes", "الأطوار ما تحسب في رقمك القياسي، بس تعطيك ذهب وخبرة.": "Modes do not count toward your record, but give gold and XP.", "الأهداف": "Goals", "الإعادة الفورية تبدأ جولة جديدة بعد الخسارة بدون شاشة النهاية، إلا لو كسرت رقمك.": "Instant restart starts a new run right after a loss, without the end screen, unless you broke your record.", "الافتراضي": "Default", "الاهتزاز:": "Vibration:", "البيئة:": "Environment:", "التحكم": "Control", "الترتيب يشتغل بس في النسخة المنشورة وأنت داخل بحسابك.": "The leaderboard only works in the published version while signed in.", "التعزيزات والرمل": "Power-ups and sand", "التقط 10 تعزيزات": "Pick up 10 power-ups", "التقط 3 تعزيزات": "Pick up 3 power-ups", "الجودة التلقائية تنزّل المؤثرات لوحدها لو الجهاز بدأ يتقطّع.": "Auto quality lowers effects by itself if the device starts to lag.", "الجودة:": "Quality:", "الدرع": "Shield", "الذهب يزيد نقاطك، وتشتري فيه سكنات ومركبات وترقيات من المتجر. تكسب ذهب في كل جولة حتى لو خسرت.": "Gold adds to your score, and you buy skins, vehicles and upgrades with it in the shop. You earn gold every run even if you lose.", "الزعيم قادم": "Boss incoming", "السكن التالي": "Next skin", "السكن السابق": "Previous skin", "السكن ما ينباع في المتجر، ولا أحد غيرك يقدر يشتريه. لا تفضحه لأحد.": "This skin isn't sold in the shop and nobody else can buy it. Keep it secret.", "الصخور والبراميل والجمال تنهي جولتك إذا خبطتها. غيّر مسارك بدري قبل ما توصل لها.": "Rocks, barrels and camels end your run if you hit them. Change lanes early before you reach them.", "الصوت:": "Sound:", "الكود غلط": "Wrong code", "الكود في كول داون. ارجع بعد": "Code on cooldown. Come back in", "اللاعب": "Player", "اللي يدور يلقى": "Seek and you shall find", "الليل الدائم": "Permanent night", "المطوّر": "Developer", "المغناطيس": "Magnet", "امتلك كل السكنات": "Own every skin", "انتبه من الحواف": "Watch the edges", "انتهى الوقت!": "Time's up!", "انفتح الجمل السريع وركبته": "Fast camel unlocked and equipped", "انفتح السكن الاحتفالي": "Festive skin unlocked", "انفتح سكن عبود الخاص": "Abood's special skin unlocked", "انفتح سكن قوس قزح الحصري": "Exclusive rainbow skin unlocked", "انفتح كل شي": "Everything unlocked", "بوق": "Horn", "بيتحذف كل شي: الذهب والسكنات والمركبات والترقيات والإنجازات والمستوى وأفضل جولاتك. ما تقدر ترجعه.": "Everything will be deleted: gold, skins, vehicles, upgrades, achievements, level and best runs. You cannot undo this.", "بيييب 🚗": "Beep beep 🚗", "تاجر الصحراء": "Desert Trader", "تجنّب العقبات": "Avoid obstacles", "تحدّي السرعة": "Speed challenge", "تحقق الهدف!": "Goal reached!", "تحويل أسرع وأرباح أعلى بـ 25%": "Faster lane changes and 25% more gold", "تحويل سريع وأرباح أعلى بـ 30%": "Fast lane changes and 30% more gold", "تشوف التغيير على السيارة في الشاشة الرئيسية.": "You can see the change on the car in the main screen.", "تعادل!": "It's a tie!", "تعذر الوصول للترتيب الحين، حاول بعدين.": "Cannot reach the leaderboard now, try again later.", "تعذر قراءة الترتيب.": "Could not read the leaderboard.", "تغيير المسار أسرع": "Faster lane changes", "تفادي الصخور: لعبة سباق في الصحراء. تفادى العقبات، اجمع الذهب، وكسّر رقمك القياسي.": "Rock Dodge: a desert racing game. Dodge obstacles, collect gold and break your record.", "تقدر تكسر رقمي؟": "Can you beat my record?", "تم تطويرها بواسطة عبود. شكراً لكل من لعبها.": "Developed by Abood. Thanks to everyone who played it.", "تم حفظ الاسم": "Name saved", "تمام": "OK", "تمت ترقية": "Upgraded", "تناوب لاعبين": "Two-player turns", "جاري التحميل...": "Loading...", "جامع الذهب": "Gold Collector", "حجم الأزرار:": "Button size:", "حرّك المركبة": "Move the vehicle", "حسابك للمشاهدة فقط. تحتاج صلاحية مساهم عشان تسجّل نتيجتك.": "Your account is view-only. You need contributor access to record your score.", "حساسية السحب:": "Swipe sensitivity:", "حياة واحدة": "One life", "خانة الأكواد": "Code box", "خبير الترقيات": "Upgrade Expert", "خسرت عند مسافة تنتهي بـ 77": "Lost at a distance ending in 77", "دور اللاعب 2، سلّم الجوال": "Player 2's turn, hand over the phone", "دور اللاعب": "Player turn", "ذهب ×2 يضاعف الذهب، والتباطؤ يهدّي الطريق، والمغناطيس يسحب الذهب. والاندفاع يكسر العقبات لثواني، وصندوق المفاجآت فيه جائزة عشوائية.": "Gold ×2 doubles your gold, Slow calms the road, and Magnet pulls gold in. Boost smashes obstacles for a few seconds, and the mystery box holds a random prize.", "ذهب فقط": "Gold only", "ذهبك ما يكفي. ناقصك": "Not enough gold. You need", "رجعت اللعبة من البداية": "Game reset to the beginning", "رمضان كريم 🌙": "Ramadan Kareem 🌙", "رياضية": "Sporty", "سائق": "Driver", "سباق الذهب: 60 ثانية": "Gold rush: 60 seconds", "سبعات": "Sevens", "سجّل دخولك عشان تسجّل نتيجتك.": "Sign in to record your score.", "سرعة التحويل ×": "Lane speed ×", "شاطئ البحر": "Beach", "شفت الجمل": "Saw the camel", "ضد الوقت: 1000 متر": "Time trial: 1000 m", "ضغطت على السيارة 10 مرات": "Tapped the car 10 times", "طلع لك الجمل في القائمة": "The camel showed up in the menu", "طور الجمل": "Camel mode", "عدم الموت:": "Invincible:", "عمر إضافي من أول الجولة وأرباح أعلى بـ 10%": "Extra life from the start and 10% more gold", "عمرين إضافيين من أول الجولة، لكنها أكبر وأبطأ بالتحويل": "Two extra lives from the start, but bigger and slower to turn", "عيدكم مبارك 🎉": "Eid Mubarak 🎉", "غير مفعّل": "Not activated", "فاز اللاعب": "Winner: player", "فتح كل السكنات والمركبات": "Unlock all skins and vehicles", "قليل اللي يوصل هنا. هديتك: سكن «سراب» الحصري، و200 ذهب، وإنجاز مخفي.": "Few ever get here. Your gift: the exclusive \"Mirage\" skin, 200 gold and a hidden achievement.", "قوة إضافية": "Extra power", "قيمة الذهب": "Gold value", "كل 1000 متر تاخذ عمر إضافي، والحد الأقصى 5. العمر ينقذك من عقبة أو خبطة حافة. ترقية الدرع تعطيك أعمار من أول الجولة.": "Every 1000 m you get an extra life, up to 5. A life saves you from an obstacle or an edge hit. The shield upgrade gives you lives from the start.", "كل التعزيزات تدوم أطول": "All power-ups last longer", "كل قطعة ذهب تعطيك أكثر": "Every coin gives you more", "لاعب": "Player", "لقيت السر المخفي": "Found the hidden secret", "لقيت السر!": "You found the secret!", "لقيته من قبل، السراب معك": "You've found it before, the Mirage is yours", "لو خرجت من أول مسار أو آخر مسار وخبطت الحافة، تنتهي الجولة.": "If you leave the first or last lane and hit the edge, the run ends.", "لون الأزرار والعنوان": "Button and title color", "لون الخلفية": "Background color", "ما عندك إلا سكن وحد. اشتري من المتجر": "You only have one skin. Buy more from the shop", "ما عندك درع": "You have no shield", "ما فيه نتائج للحين. كن أول واحد!": "No scores yet. Be the first!", "ما لعبت جولات بعد.": "You haven't played any runs yet.", "ما يكفي ذهبك. اللون بـ": "Not enough gold. The color costs", "مبتدئ": "Beginner", "متسابق": "Racer", "متوازنة في كل شي": "Balanced in everything", "محترف": "Pro", "محصّن": "Fortified", "مدة التعزيزات": "Power-up duration", "مدى السحب": "Swipe distance", "مركبتك:": "Your vehicle:", "مزج عشوائي": "Random mix", "مستوى": "Level", "مطوّر": "Developer", "معرض السكنات": "Skin Gallery", "ملك الصحراء": "Desert King", "ملك الطريق": "Road King", "هاوي مركبات": "Vehicle Fan", "وصّل 500 متر في جولة وحدة": "Reach 500 m in one run", "وصّل 1000 متر في جولة وحدة": "Reach 1000 m in one run", "وصّل 2000 متر في جولة وحدة": "Reach 2000 m in one run", "وصّل 4000 متر في جولة وحدة": "Reach 4000 m in one run", "وضع المطوّر. الجولات اللي تستخدم فيه ما تتسجّل في رقمك القياسي.": "Developer mode. Runs that use it do not count toward your record.", "يسار": "Left", "يمين": "Right", "يسحب الذهب القريب منك": "Pulls nearby gold toward you", "يظهر في المناسبات": "Appears during events", "يمتص تصادم في بداية كل جولة": "Absorbs one crash at the start of each run", "🔒 = ما اشتريته بعد. اضغط عليه عشان تشتريه أو تركّبه.": "🔒 = not bought yet. Tap it to buy or equip.", "ث (أفضل:": "s (best:", "ث / 1000 م": "s / 1000 m", "انفتحت مركبة:": "Vehicle unlocked:", "انفتحت كل المركبات": "All vehicles unlocked", "فورمولا": "Formula", "أسرع مركبة: تحويل أسرع بكثير وسرعة طريق أعلى بـ 25% وأرباح +50%": "Fastest vehicle: much faster lane changes, 25% higher road speed and 50% more gold", "ورشة المركبة": "Vehicle workshop", "ورشة:": "Workshop:", "كل مركبة لها ترقياتها. ذهبك:": "Each vehicle has its own upgrades. Your gold:", "المحرك": "Engine", "الطماع": "Greedy", "الهيكل": "Frame", "تحويل أسرع +8% لكل مستوى": "+8% faster lane changes per level", "أرباح +6% لكل مستوى": "+6% gold per level", "عمر إضافي من المستوى 3": "Extra life from level 3", "ألبوم اللقطات": "Photo album", "📷 لقطة": "📷 Snapshot", "انحفظت اللقطة": "Snapshot saved", "ما قدرت أحفظ اللقطة": "Couldn't save the snapshot", "اضغط على اللقطة عشان تكبّرها.": "Tap a snapshot to enlarge it.", "ما فيه لقطات بعد. تنحفظ لقطة لما تكسر رقمك، وتقدر تلتقط لقطة من شاشة الإيقاف المؤقت.": "No snapshots yet. One is saved when you break your record, and you can take one from the pause screen.", "حذف اللقطة": "Delete snapshot", "على الكمبيوتر: الأسهم ◀ ▶ للتحرك": "On a computer: use the ◀ ▶ arrow keys to move", "عجلة الحظ": "Lucky wheel", "لف مجاناً (مرة باليوم)": "Spin free (once a day)", "لف بـ 100 ذهب": "Spin for 100 gold", "ذهبك:": "Your gold:", "ذهبك ما يكفي. العجلة بـ 100": "Not enough gold. The wheel costs 100", "ربحت": "You won", "حظ أوفر المرة الجاية": "Better luck next time", "لفة مجانية كل يوم، واللفات الزيادة بـ 100 ذهب للفة.": "One free spin every day; extra spins cost 100 gold each.", "معرض السيارات": "Car gallery", "المركبة بتدور 360° عشان تشوفها من كل زاوية.": "The vehicle spins 360° so you can see it from every angle.", "◀ مركبة": "◀ Vehicle", "مركبة ▶": "Vehicle ▶", "◀ سكن": "◀ Skin", "سكن ▶": "Skin ▶", "جمعة مباركة 🕌 أرباح +20% اليوم": "Blessed Friday 🕌 +20% gold today", "الشكل:": "Style:", "كلاسيكي": "Classic", "عصري": "Modern", "رياضي": "Sporty", "لون حصري: يُفتح بإنجاز": "Exclusive color: unlocked by an achievement", "تخصيص": "Customize", "كل شي يخص سيارتك في مكان واحد.": "Everything about your car in one place.", "لقيت المركبة السرية:": "You found the secret vehicle:", "ساعة": "h", "عادي": "Normal", "سماوي": "Sky blue", "منتصف الليل": "Midnight", "فرعوني": "Pharaoh", "الشبح": "Ghost", "البركان": "Volcano", "الثلج": "Ice", "سكن سري:": "Secret skin:", "انفتح سكن": "Unlocked skin", "لفة مجانية إضافية!": "Extra free spin!", "استخدمته اليوم": "Already used today", "مطر النجوم": "Star rain", "ضغطت على سطر المستوى 7 مرات": "Tapped the level line 7 times", "الجمل الذهبي": "Golden camel", "ضغطت على سطر أفضل مسافة 15 مرة": "Tapped the best distance line 15 times", "فتحت ألوان حصرية:": "Unlocked exclusive colors:", "ما فيه ألوان حصرية جديدة": "No new exclusive colors", "سقطت!": "You crashed!", "أنهِ الجولة": "End run", "ترجع للحياة بـ": "Revive for", "ارجع للحياة": "Revive", "ذهب؟": "gold?", "ارجع بمشاهدة إعلان 🎬": "Revive by watching an ad 🎬", "ضاعف الذهب بإعلان 🎬": "Double gold with an ad 🎬", "لفة بمشاهدة إعلان 🎬": "Spin by watching an ad 🎬", "العروض": "Offers", "تعذر تشغيل الإعلان": "Could not play the ad", "ترجع للحياة؟": "Revive?", "إعلان تجريبي:": "Test ad:", "إعلان": "Ad", "تم الشراء": "Purchased", "ما تمت العملية": "Purchase did not go through", "استعادة المشتريات": "Restore purchases", "تمت الاستعادة": "Restored", "حزمة ذهب صغيرة": "Small gold pack", "حزمة ذهب متوسطة": "Medium gold pack", "حزمة ذهب كبيرة": "Large gold pack", "كل مكافآت الإعلانات تجيك مباشرة بدون مشاهدة": "All ad rewards are granted instantly without watching", "سكن كريستال": "Crystal skin", "سكن حصري ما ينباع بالذهب": "Exclusive skin not sold for gold", "كريستال": "Crystal", "تجريبي": "Test", "الحساب": "Account", "داخل بحساب:": "Signed in as:", "تقدمك يتحفظ على السحابة تلقائياً.": "Your progress is saved to the cloud automatically.", "مزامنة الآن": "Sync now", "تمت المزامنة": "Synced", "تعذرت المزامنة": "Sync failed", "تسجيل خروج": "Sign out", "تم تسجيل الخروج": "Signed out", "كلمة المرور لحذف الحساب": "Password to delete account", "حذف الحساب نهائياً": "Delete account permanently", "اكتب كلمة المرور": "Enter the password", "كلمة المرور غلط": "Wrong password", "انحذف الحساب": "Account deleted", "تعذر الحذف": "Could not delete", "اليوزر (حروف إنجليزية وأرقام)": "Username (English letters and numbers)", "كلمة المرور": "Password", "دخول": "Sign in", "إنشاء حساب جديد": "Create new account", "اليوزر من 3 إلى 16 حرف إنجليزي أو رقم أو _ . -": "Username: 3 to 16 English letters, numbers, _ . -", "كلمة المرور 6 أحرف على الأقل": "Password must be at least 6 characters", "اليوزر مأخوذ": "Username taken", "تعذر إنشاء الحساب": "Could not create account", "تم إنشاء الحساب": "Account created", "اكتب اليوزر وكلمة المرور": "Enter username and password", "اليوزر أو كلمة المرور غلط": "Wrong username or password", "الحفظ السحابي تالف": "Cloud save is corrupted", "تعذر تسجيل الدخول": "Could not sign in", "تم تسجيل الدخول": "Signed in", "الحسابات تشتغل بس في النسخة المنشورة وأنت داخل بحسابك": "Accounts only work in the published version while signed in", "حسابك للمشاهدة فقط. تحتاج صلاحية مساهم": "Your account is view-only. You need contributor access", "لا تستخدم كلمة مرور تستخدمها في مكان ثاني. نظام الحسابات هنا بسيط، وما فيه استرجاع لكلمة المرور.": "Do not use a password you use anywhere else. The account system here is simple and has no password recovery.", "الدخول يستبدل تقدمك الحالي في هذا الجهاز بحفظ الحساب. وإنشاء حساب جديد يحفظ تقدمك الحالي فيه.": "Signing in replaces your current progress on this device with the account save. Creating a new account stores your current progress in it.", "المزيد": "More", "العجلة": "Wheel", "كومبو": "Combo", "مسار المكافآت": "Rewards track", "مستواك": "Your level is", "كل مستوى جديد يعطيك ذهب، وبعض المستويات فيها جوائز خاصة.": "Every new level gives you gold, and some levels have special rewards.", "لون حصري": "Exclusive color", "سكن غروب": "Sunset skin", "سكن زمرد": "Emerald skin", "غروب": "Sunset", "زمرد": "Emerald", "لون حصري: يُفتح بإنجاز أو مستوى": "Exclusive color: unlocked by an achievement or level", "ارجع لنقطة الاستكمال": "Back to checkpoint", "وقتي (حسب ساعتك)": "My time (by your clock)", "عمى الألوان:": "Color-blind mode:", "حجم الخط:": "Font size:", "أكبر": "Largest", "وضع اليد الواحدة:": "One-hand mode:", "تقليل الحركة:": "Reduce motion:"}, ENK = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
+  Object.assign(EN, { 'لقيت المركبة السرية:': 'You found the secret vehicle:', 'فورمولا': 'Formula' }); ENK = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
+  function trS(v) {
+    if (save.lang !== 'en' || !v) return v;
+    if (EN[v] !== undefined) return EN[v];
+    if (!/[\u0600-\u06FF]/.test(v)) return v;
+    ENK.forEach(function (k) { if (v.indexOf(k) >= 0) v = v.split(k).join(EN[k]); });
+    return v;
+  }
+  function trNode(n) { var v = n.nodeValue; if (!v || !/[\u0600-\u06FF]/.test(v)) return; var r = trS(v.trim()); if (r !== v.trim()) n.nodeValue = v.replace(v.trim(), r); }
+  function trAttr(el, a) { var v = el.getAttribute && el.getAttribute(a); if (v && /[\u0600-\u06FF]/.test(v)) { var r = trS(v); if (r !== v) el.setAttribute(a, r); } }
+  function trAttrs(root) { var l = root.querySelectorAll ? [root].concat([].slice.call(root.querySelectorAll('[placeholder],[aria-label]'))) : []; l.forEach(function (el) { trAttr(el, 'placeholder'); trAttr(el, 'aria-label'); }); }
+  function trAll(root) { if (root.nodeType === 1) trAttrs(root); var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, l = []; while ((n = w.nextNode())) l.push(n); l.forEach(trNode); }
+  if (save.lang === 'en') {
+    document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
+    trAll(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'attributes') trAttr(m.target, m.attributeName);
+        else if (m.type === 'characterData') trNode(m.target);
+        else m.addedNodes.forEach(function (n) { if (n.nodeType === 3) trNode(n); else if (n.nodeType === 1) trAll(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label'] });
+    document.title = trS(document.title);
+  }
+  SFX.thunder = function () {
+    var a = audio(); if (!a || save.mute) return;
+    try {
+      var n = Math.floor(a.sampleRate * 0.9), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+      var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = 'lowpass'; f.frequency.value = 220; g.gain.value = 0.5; src.buffer = b; src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+    } catch (e) {}
+  };
+  function drawDriver(c, cx, cy, k) {
+    if (!k) return;
+    c.save(); c.translate(cx, cy);
+    c.fillStyle = '#2a2a33'; c.beginPath(); c.ellipse(0, 6, 10, 5, 0, 0, 7); c.fill();
+    if (k === 1) { c.fillStyle = '#f7f7f7'; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.stroke(); }
+    else if (k === 2) { c.fillStyle = '#d63a2f'; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-6, -3); c.lineTo(6, -3); c.moveTo(-6, 2); c.lineTo(6, 2); c.stroke(); }
+    else if (k === 3) { c.fillStyle = '#2f7fd9'; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.fill(); c.fillStyle = '#1d3f8a'; c.fillRect(-5, -11, 10, 5); }
+    else { c.fillStyle = '#222'; c.beginPath(); c.arc(0, 0, 7.5, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-2, -6, 4, 6); }
+    c.restore();
+  }
+  function drawSticker(c, cx, cy, k, col) {
+    if (!k) return;
+    c.save(); c.translate(cx, cy); c.scale(0.8, 0.8); col = col || '#fff3df';
+    c.fillStyle = lumOf(col) > 0.5 ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.6)'; c.beginPath(); c.arc(0, 0, 11, 0, 7); c.fill();
+    c.fillStyle = col;
+    if (k === 1) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 4 : 9; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); }
+    else if (k === 2) { c.beginPath(); c.moveTo(2, -10); c.lineTo(-5, 1); c.lineTo(0, 1); c.lineTo(-2, 10); c.lineTo(6, -3); c.lineTo(1, -3); c.closePath(); c.fill(); }
+    else if (k === 3) { c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('7', 0, 1); }
+    else if (k === 4) { c.beginPath(); c.moveTo(0, -10); c.bezierCurveTo(8, -2, 7, 6, 0, 9); c.bezierCurveTo(-7, 6, -8, -2, 0, -10); c.fill(); }
+    else { c.beginPath(); c.moveTo(0, 7); c.bezierCurveTo(-11, -2, -6, -10, 0, -4); c.bezierCurveTo(6, -10, 11, -2, 0, 7); c.fill(); }
+    c.restore();
+  }
+  function openDriver() {
+    var m, DR = ['بدون', 'غترة بيضاء', 'شماغ أحمر', 'قبعة', 'خوذة'], ST = ['بدون', 'نجمة', 'برق', 'رقم 7', 'لهب', 'قلب'];
+    function row(list, key) {
+      var g = document.createElement('div'); g.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(320px,100%)';
+      list.forEach(function (n, i) { var b = dbtn((save[key] === i ? '✓ ' : '') + n, function () { save[key] = i; persist(); paintMenu(); m.remove(); openDriver(); }, save[key] === i); b.style.width = 'auto'; b.style.padding = '10px 14px'; g.appendChild(b); });
+      return g;
+    }
+    m = modal('السائق والملصقات', [txt('السائق'), row(DR, 'driver'), txt('الملصق'), row(ST, 'sticker'), txt('تشوف التغيير على السيارة في الشاشة الرئيسية.')]);
+  }
+  $('driverBtn').addEventListener('click', openDriver);
+  function vlv(k) { var o = save.vup && save.vup[veh.id]; return (o && o[k]) || 0; }
+  function drawGauge(cx, cy, r, f, label, t) {
+    ctx.save(); ctx.globalAlpha = 0.9;
+    ctx.fillStyle = 'rgba(15,12,10,.72)'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(cx, cy, r - 5, Math.PI * 0.75, Math.PI * 2.25); ctx.stroke();
+    ctx.strokeStyle = f > 0.85 ? '#e0482f' : '#f2b705'; ctx.beginPath(); ctx.arc(cx, cy, r - 5, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * f)); ctx.stroke();
+    var a = Math.PI * (0.75 + 1.5 * f);
+    ctx.strokeStyle = '#fff3df'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * (r - 8), cy + Math.sin(a) * (r - 8)); ctx.stroke();
+    ctx.fillStyle = '#fff3df'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, cx, cy + r * 0.42);
+    ctx.font = '8px sans-serif'; ctx.fillStyle = '#bfa98c'; ctx.fillText(label, cx, cy + r * 0.72);
+    ctx.restore();
+  }
+  function snapShot(m) {
+    try {
+      var c = document.createElement('canvas'); c.width = 180; c.height = 320;
+      c.getContext('2d').drawImage(canvas, 0, 0, 180, 320);
+      save.album.unshift({ img: c.toDataURL('image/jpeg', 0.6), m: m, t: Date.now() });
+      if (save.album.length > 8) save.album.length = 8;
+      persist(); return true;
+    } catch (e) { return false; }
+  }
+  var WS = [{ k: 'engine', n: 'المحرك', d: 'تحويل أسرع +8% لكل مستوى' }, { k: 'gold', n: 'الطماع', d: 'أرباح +6% لكل مستوى' }, { k: 'frame', n: 'الهيكل', d: 'عمر إضافي من المستوى 3' }];
+  function openWorkshop() {
+    var cv = vehById(save.vehicle), o = save.vup[cv.id] || {}, m;
+    var nodes = [txt('ورشة: ' + cv.name + '. كل مركبة لها ترقياتها. ذهبك: ' + save.wallet)];
+    WS.forEach(function (u) {
+      var lv = o[u.k] || 0, max = lv >= 5, cost = 60 * (lv + 1) + Math.round(cv.price * 0.1);
+      nodes.push(dbtn(u.n + ' (' + lv + '/5) · ' + (max ? 'أقصى مستوى' : cost + ' ذهب'), function () {
+        if (max) return;
+        if (save.wallet < cost) { toast('ذهبك ما يكفي. ناقصك ' + (cost - save.wallet)); return; }
+        save.wallet -= cost; save.vup[cv.id] = save.vup[cv.id] || {}; save.vup[cv.id][u.k] = lv + 1;
+        persist(); refreshWallet(); SFX.life(); m.remove(); openWorkshop();
+      }));
+      nodes.push(txt(u.d));
+    });
+    m = modal('ورشة المركبة', nodes);
+  }
+  function viewShot(i) {
+    var a = save.album[i]; if (!a) return;
+    var im = document.createElement('img'); im.src = a.img; im.style.cssText = 'width:min(300px,90%);border-radius:12px';
+    var vm, d = new Date(a.t);
+    vm = modal(a.m + ' متر · ' + d.toLocaleDateString('ar'), [im, dbtn('حذف اللقطة', function () { save.album.splice(i, 1); persist(); vm.remove(); openAlbum(); })]);
+  }
+  function openAlbum() {
+    var m, g = document.createElement('div');
+    g.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(330px,100%)';
+    save.album.forEach(function (a, i) {
+      var im = document.createElement('img'); im.src = a.img; im.style.cssText = 'width:100%;border-radius:8px;cursor:pointer;border:2px solid #4a3626';
+      im.onclick = function () { m.remove(); viewShot(i); };
+      g.appendChild(im);
+    });
+    m = modal('ألبوم اللقطات', save.album.length ? [txt('اضغط على اللقطة عشان تكبّرها.'), g] : [txt('ما فيه لقطات بعد. تنحفظ لقطة لما تكسر رقمك، وتقدر تلتقط لقطة من شاشة الإيقاف المؤقت.')]);
+  }
+  $('workshopBtn').addEventListener('click', openWorkshop);
+  $('albumBtn').addEventListener('click', openAlbum);
+  $('snapBtn').addEventListener('click', function () { toast(snapShot(meters()) ? 'انحفظت اللقطة' : 'ما قدرت أحفظ اللقطة'); });
+  function grantExcl(id) { if (id === 'd4000' && save.ownedV.indexOf('formula') < 0) save.ownedV.push('formula'); var h = EXCL[id]; if (h) { if (save.colors.indexOf(h) < 0) save.colors.push(h); if (save.stripes.indexOf(h) < 0) save.stripes.push(h); } }
+  function fridayNow() { return new Date().getDay() === 5; }
+  function applyUi() {
+    var st = $('uiThemeStyle'); if (!st) { st = document.createElement('style'); st.id = 'uiThemeStyle'; document.head.appendChild(st); }
+    st.textContent = save.ui === 1 ? ':root{--font-display:"Tajawal","Segoe UI",sans-serif}h1,h2,.stat b{font-weight:800!important}.btn{border-radius:16px!important;box-shadow:none!important}.btn:active{transform:scale(.97)}'
+      : save.ui === 2 ? '.btn{border-radius:4px!important;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font-style:italic}h1,h2{font-style:italic}' : '';
+  }
+  applyUi();
+  var amb = null, ambKind = '', NB = null, lastSq = 0;
+  function ambient(on) {
+    var a = AC;
+    if (!on || save.mute) {
+      if (amb && a) { try { amb.g.gain.setTargetAtTime(0.0001, a.currentTime, 0.2); amb.s.stop(a.currentTime + 1); if (amb.l) amb.l.stop(a.currentTime + 1); } catch (e) {} }
+      amb = null; ambKind = ''; return;
+    }
+    var nm = BIOMES[zoneI].name, kind = nm === 'مطر' ? 'rain' : nm === 'ضباب' ? 'fog' : nm === 'الساحل' ? 'wave' : 'wind';
+    if (amb && ambKind === kind) return;
+    if (amb) ambient(false);
+    a = audio(); if (!a) return;
+    try {
+      if (!NB) { NB = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); var d = NB.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = NB; src.loop = true;
+      f.type = kind === 'rain' ? 'highpass' : kind === 'wind' ? 'bandpass' : 'lowpass';
+      f.frequency.value = kind === 'rain' ? 2200 : kind === 'wind' ? 450 : kind === 'wave' ? 500 : 220;
+      g.gain.value = 0.0001; src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+      g.gain.setTargetAtTime(kind === 'rain' ? 0.05 : 0.035, a.currentTime, 0.4);
+      amb = { s: src, g: g }; ambKind = kind;
+      if (kind === 'wave') { var lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 0.18; lg.gain.value = 0.025; lfo.connect(lg); lg.connect(g.gain); lfo.start(); amb.l = lfo; }
+    } catch (e) {}
+  }
+  SFX.squeal = function () {
+    var now = Date.now(); if (now - lastSq < 220) return; lastSq = now;
+    var a = audio(); if (!a || save.mute) return;
+    try {
+      var n = Math.floor(a.sampleRate * 0.12), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      f.type = 'highpass'; f.frequency.value = 1800; g.gain.value = 0.06; src.buffer = b; src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+    } catch (e) {}
+  };
+  function openGallery() {
+    var vs = VEHICLES.filter(function (k) { return !k.hide || save.ownedV.indexOf(k.id) >= 0; }), ss = SKINS.filter(function (k) { return !k.hide || save.owned.indexOf(k.id) >= 0; }), m;
+    var vi = Math.max(0, vs.indexOf(vehById(save.vehicle))), si = Math.max(0, ss.indexOf(skinById(save.skin)));
+    var cv = document.createElement('canvas'); cv.width = 240; cv.height = 280; cv.style.cssText = 'border-radius:14px;box-shadow:0 0 0 2px var(--sand-dark)';
+    var cap = txt('');
+    function setCap() { var v = vs[vi], k = ss[si]; cap.textContent = v.name + ' · ' + k.name + (save.ownedV.indexOf(v.id) < 0 ? ' 🔒' : ''); }
+    var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center';
+    [['◀ مركبة', function () { vi = (vi + vs.length - 1) % vs.length; }], ['مركبة ▶', function () { vi = (vi + 1) % vs.length; }], ['◀ سكن', function () { si = (si + ss.length - 1) % ss.length; }], ['سكن ▶', function () { si = (si + 1) % ss.length; }]].forEach(function (q) {
+      var b = dbtn(q[0], function () { q[1](); setCap(); }); b.style.width = 'auto'; b.style.padding = '10px 14px'; row.appendChild(b);
+    });
+    setCap();
+    m = modal('معرض السيارات', [cv, cap, row, txt('المركبة بتدور 360° عشان تشوفها من كل زاوية.')]);
+    var c = cv.getContext('2d'), t0 = performance.now();
+    (function loop(t) {
+      if (!m.isConnected) return;
+      var e = (t - t0) / 1000, v = vs[vi];
+      c.fillStyle = '#26262e'; c.fillRect(0, 0, 240, 280);
+      c.fillStyle = 'rgba(255,255,255,.06)'; c.beginPath(); c.arc(120, 140, 110, 0, 7); c.fill();
+      drawCarOn(c, 120, 140 - v.h * 0.6, v.w * 1.2, v.h * 1.2, ss[si], e * 0.9, 1, v.id);
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+  var WSL = [{ g: 20 }, { g: 50 }, { g: 20 }, { g: 100 }, { xp: 100 }, { g: 50 }, { g: 250 }, { n: 1 }];
+  function wlab(p) { return p.g ? '+' + p.g : p.xp ? p.xp + ' XP' : '✖'; }
+  function openWheel() {
+    var today = new Date().toDateString(), rot = 0, spinning = false;
+    var cv = document.createElement('canvas'); cv.width = 260; cv.height = 280; cv.style.cssText = 'max-width:100%';
+    var res = txt(''), spinBtn = dbtn('', function () { spin(); }, true);
+    var adBtn = dbtn('لفة بمشاهدة إعلان 🎬', function () { if (spinning) return; rewardedAd(function (ok) { if (ok) spin(true); else toast('تعذر تشغيل الإعلان'); }); });
+    function free() { return save.wheelDay !== today; }
+    function lab() { spinBtn.textContent = free() ? 'لف مجاناً (مرة باليوم)' : 'لف بـ 100 ذهب'; adBtn.hidden = free() || !adOk(); }
+    function drawW(r) {
+      var c = cv.getContext('2d'); c.clearRect(0, 0, 260, 280);
+      c.save(); c.translate(130, 150); c.rotate(r);
+      WSL.forEach(function (q, i) {
+        var a = i * Math.PI / 4;
+        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 112, a - Math.PI / 2 - Math.PI / 8, a - Math.PI / 2 + Math.PI / 8); c.closePath();
+        c.fillStyle = q.n ? '#555' : (i % 2 ? '#e0482f' : '#2f9e44'); c.fill(); c.strokeStyle = '#fff3df'; c.lineWidth = 2; c.stroke();
+        c.save(); c.rotate(a); c.translate(0, -76); c.fillStyle = '#fff'; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(wlab(q), 0, 0); c.restore();
+      });
+      c.restore();
+      c.fillStyle = '#f2b705'; c.beginPath(); c.moveTo(130, 34); c.lineTo(118, 8); c.lineTo(142, 8); c.closePath(); c.fill();
+      c.fillStyle = '#1b1410'; c.beginPath(); c.arc(130, 150, 12, 0, 7); c.fill();
+    }
+    function done(i) {
+      var q = WSL[i]; spinning = false; spinBtn.disabled = false;
+      if (q.g) save.wallet += q.g; if (q.xp) save.xp += q.xp;
+      if (q.g === 250) secretSkin('volcano');
+      persist(); refreshWallet(); paintMenu(); SFX.life(); buzz(60); lab();
+      res.textContent = (q.n ? 'حظ أوفر المرة الجاية' : 'ربحت ' + wlab(q)) + ' · ذهبك: ' + save.wallet;
+    }
+    function spin(viaAd) {
+      if (spinning) return;
+      if (viaAd) { /* مكافأة إعلان */ }
+      else if (free()) save.wheelDay = today;
+      else { if (save.wallet < 100) { toast('ذهبك ما يكفي. العجلة بـ 100'); return; } save.wallet -= 100; }
+      persist(); refreshWallet(); spinning = true; spinBtn.disabled = true; res.textContent = '...';
+      var i = Math.floor(Math.random() * WSL.length), from = rot % (Math.PI * 2), to = Math.PI * 10 - i * Math.PI / 4, t0 = performance.now();
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 3200), e = 1 - Math.pow(1 - k, 3);
+        rot = from + (to - from) * e; drawW(rot);
+        if (k < 1) requestAnimationFrame(step); else done(i);
+      })(t0);
+    }
+    lab(); res.textContent = 'ذهبك: ' + save.wallet; drawW(0);
+    modal('عجلة الحظ', [cv, res, spinBtn, adBtn, txt('لفة مجانية كل يوم، واللفات الزيادة بـ 100 ذهب للفة.')]);
+  }
+  $('galleryBtn').addEventListener('click', openGallery);
+  function openCust() {
+    var m, nodes = [txt('كل شي يخص سيارتك في مكان واحد.')];
+    [['🎨 ألوان السيارة', 'colorBtn'], ['السائق والملصقات', 'driverBtn'], ['ورشة المركبة', 'workshopBtn'], ['معرض السيارات', 'galleryBtn'], ['ألبوم اللقطات', 'albumBtn']].forEach(function (it) {
+      nodes.push(dbtn(it[0], function () { m.remove(); $(it[1]).click(); }));
+    });
+    m = modal('تخصيص', nodes);
+  }
+  $('custBtn').addEventListener('click', openCust);
+  $('wheelBtn').addEventListener('click', openWheel);
+  $('wheelBtn2').addEventListener('click', openWheel);
+  function reviveCost() { return 100 * (reviveN + 1); }
+  function adOk() { return MON.ads || save.vip; }
+  function rewardedAd(cb) { if (save.vip) { cb(true); return; } if (!MON.ads) { cb(false); return; } MON.showRewarded(cb); }
+  function canRevive() { return !devRun && (save.wallet >= reviveCost() || (adOk() && adRev < 2) || (cp && save.wallet >= 50)); }
+  function askRevive() {
+    state = 'revive';
+    var c = reviveCost();
+    $('reviveText').textContent = 'ترجع للحياة؟ ذهبك: ' + save.wallet;
+    $('reviveYes').hidden = save.wallet < c; $('reviveYes').textContent = 'ارجع للحياة (' + c + ' ذهب)';
+    $('reviveAd').hidden = !(adOk() && adRev < 2);
+    $('reviveCp').hidden = !(cp && save.wallet >= 50); if (cp) $('reviveCp').textContent = 'ارجع لنقطة الاستكمال (' + cp.m + ' م) بـ 50 ذهب';
+    $('reviveOv').hidden = false;
+  }
+  function doRevive() {
+    obstacles = obstacles.filter(function (o) { return o.t === 'coin' || o.t === 'pw' || o.t === 'box'; });
+    carX = laneX(targetLane); invuln = 3; crashT = 0; shake = 0; flash = 0.3; flashColor = '255,255,255';
+    $('reviveOv').hidden = true; state = 'countdown'; cdT = 2; lastCd = 3; SFX.life(); buzz(60);
+  }
+  $('reviveYes').addEventListener('click', function () {
+    if (state !== 'revive' || save.wallet < reviveCost()) return;
+    save.wallet -= reviveCost(); reviveN++; persist(); refreshWallet(); doRevive();
+  });
+  $('reviveAd').addEventListener('click', function () {
+    if (state !== 'revive') return;
+    rewardedAd(function (ok) { if (!ok) { toast('تعذر تشغيل الإعلان'); return; } if (state !== 'revive') return; adRev++; doRevive(); });
+  });
+  $('reviveCp').addEventListener('click', function () {
+    if (state !== 'revive' || !cp || save.wallet < 50) return;
+    save.wallet -= 50; persist(); refreshWallet();
+    dist = cp.dist; coins = cp.coins; gold = cp.gold; shields = cp.shields; milestone = cp.milestone; combo = 0; sinceSpawn = 0; prevFree = []; speed = Math.min(speed, 400);
+    updateHud(); doRevive();
+  });
+  $('reviveNo').addEventListener('click', function () { if (state !== 'revive') return; $('reviveOv').hidden = true; finish(); });
+  $('ovDouble').addEventListener('click', function () {
+    rewardedAd(function (ok) {
+      if (!ok) { toast('تعذر تشغيل الإعلان'); return; }
+      save.wallet += lastEarned; persist(); refreshWallet(); $('ovDouble').hidden = true; SFX.buy(); toast('+' + lastEarned);
+    });
+  });
+  function syncEnt() {
+    if (!MON.store || !MON.entitlements) return;
+    MON.entitlements().then(function (ids) {
+      if (!ids) return;
+      var changed = false, hasVip = ids.indexOf('vip') >= 0, hasCr = ids.indexOf('skin_crystal') >= 0, ownCr = save.owned.indexOf('crystal') >= 0;
+      if (save.vip !== hasVip) { save.vip = hasVip; changed = true; }
+      if (hasCr && !ownCr) { save.owned.push('crystal'); changed = true; }
+      if (!hasCr && ownCr) { save.owned.splice(save.owned.indexOf('crystal'), 1); if (save.skin === 'crystal') save.skin = 'fire'; changed = true; }
+      if (changed) { persist(); paintMenu(); }
+    });
+  }
+  function grantProduct(id) {
+    if (id === 'gold_500') save.wallet += 500;
+    else if (id === 'gold_2000') save.wallet += 2000;
+    else if (id === 'gold_10000') save.wallet += 10000;
+    else if (id === 'vip') save.vip = true;
+    else if (id === 'skin_crystal') { if (save.owned.indexOf('crystal') < 0) save.owned.push('crystal'); }
+    persist(); refreshWallet(); SFX.buy(); toast('تم الشراء');
+  }
+  function buyProduct(id) {
+    MON.buy(id).then(function (ok) { if (ok) { grantProduct(id); renderShop(); } else toast('ما تمت العملية'); });
+  }
+  function renderStore(body) {
+    body.textContent = '';
+    body.appendChild(txt('جاري التحميل...'));
+    MON.products().then(function (list) {
+      if (shopTab !== 'store') return;
+      body.textContent = '';
+      var g = document.createElement('div'); g.className = 'ups';
+      PRODUCTS.forEach(function (q) {
+        var pr = (list || []).filter(function (x) { return x.id === q.id; })[0];
+        if (!pr) return;
+        var done = (q.id === 'vip' && save.vip) || (q.id === 'skin_crystal' && save.owned.indexOf('crystal') >= 0);
+        var row = document.createElement('div'); row.className = 'up';
+        var info = document.createElement('div'); info.className = 'up-info';
+        var b1 = document.createElement('b'); b1.textContent = q.t; var sp = document.createElement('span'); sp.textContent = q.d;
+        info.appendChild(b1); info.appendChild(sp);
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn small buy' + (done ? ' done' : '');
+        b.disabled = done; b.textContent = done ? 'تم الشراء' : pr.price;
+        if (!done) { b.setAttribute('data-act', 'pbuy'); b.setAttribute('data-id', q.id); }
+        row.appendChild(info); row.appendChild(b); g.appendChild(row);
+      });
+      body.appendChild(g);
+      var rs = dbtn('استعادة المشتريات', function () { MON.restore().then(function (ids) { (ids || []).forEach(function (id) { if (id === 'vip') save.vip = true; if (id === 'skin_crystal' && save.owned.indexOf('crystal') < 0) save.owned.push('crystal'); }); persist(); toast('تمت الاستعادة'); renderShop(); }); });
+      body.appendChild(rs);
+    });
+  }
+  var TESTMON = {
+    ads: true, store: true,
+    showRewarded: function (cb) {
+      var n = 3, p = txt('إعلان تجريبي: ' + n), m = modal('إعلان', [p]);
+      var t = setInterval(function () { n--; if (n <= 0) { clearInterval(t); m.remove(); cb(true); } else p.textContent = 'إعلان تجريبي: ' + n; }, 1000);
+    },
+    products: function () { return Promise.resolve(PRODUCTS.map(function (q) { return { id: q.id, price: 'تجريبي' }; })); },
+    buy: function () { return Promise.resolve(true); },
+    restore: function () { return Promise.resolve([]); },
+    entitlements: function () { return Promise.resolve(null); }
+  };
+  /* ================= الحساب: يوزر وكلمة مرور ================= */
+  function hexOf(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join(''); }
+  function randSalt() { var a = new Uint8Array(16); crypto.getRandomValues(a); return hexOf(a); }
+  async function pbkdf(pw, saltHex) {
+    var enc = new TextEncoder(), salt = new Uint8Array(saltHex.match(/../g).map(function (h) { return parseInt(h, 16); }));
+    var key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return hexOf(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' }, key, 256));
+  }
+  function cloudJson() { var c = JSON.parse(JSON.stringify(save)); delete c.album; delete c.acct; return JSON.stringify(c); }
+  function schedPush() { if (!save || !save.acct) return; clearTimeout(ACC.timer); ACC.timer = setTimeout(function () { pushCloud(false); }, 4000); }
+  async function pushCloud(force) {
+    if (!save.acct || ACC.busy) return false;
+    ACC.busy = true;
+    try {
+      await lbInit();
+      if (!LB.db || LB.can === false) return false;
+      var ref = LB.db.doc('accounts/' + save.acct.u), snap = await ref.get();
+      if (!snap.exists || snap.data().hash !== save.acct.k) return false;
+      await ref.update({ save: cloudJson(), ts: Date.now() });
+      return true;
+    } catch (e) { return false; } finally { ACC.busy = false; }
+  }
+  function adoptCloud(json, acct) {
+    var alb = save.album, j;
+    try { var o = JSON.parse(json); o.album = []; j = JSON.stringify(o); } catch (e) { return false; }
+    localStorage.setItem(KEY, j); localStorage.setItem(KEY + '-s', String(cyrb53(j, SEED)));
+    save = loadSave(); save.album = alb; save.acct = acct;
+    Object.keys(save.ach).forEach(function (id) { if (save.ach[id]) grantExcl(id); });
+    if (save.color || save.stripe) { applyCustom(save.color || '#e0482f'); if (save.owned.indexOf('custom') < 0) save.owned.push('custom'); }
+    if (curEvent() && save.owned.indexOf('festive') < 0) save.owned.push('festive');
+    persist(); ql = save.qual === 1 ? 0 : 2; applyPads(); applyUi(); applyA11y(); applyMenuTheme(); muteLabels(); refreshWallet(); paintMenu();
+    if ((save.lang === 'en') !== (document.documentElement.lang === 'en')) { try { location.reload(); } catch (e) {} }
+    return true;
+  }
+  function mkIn(type, ph, ac) {
+    var i = document.createElement('input'); i.type = type; i.placeholder = ph; i.autocomplete = ac; i.setAttribute('aria-label', ph);
+    i.setAttribute('autocapitalize', 'none'); i.setAttribute('autocorrect', 'off'); i.spellcheck = false;
+    i.style.cssText = 'width:min(280px,100%);box-sizing:border-box;background:var(--panel);color:var(--paper);border:0;border-radius:10px;padding:12px;font:inherit;box-shadow:inset 0 0 0 2px var(--line);user-select:text;-webkit-user-select:text;direction:ltr;text-align:center';
+    return i;
+  }
+  function openAcct() {
+    var m, st = txt('');
+    function msg(t) { st.textContent = t; }
+    function norm(u) { return String(u || '').trim().toLowerCase(); }
+    function okName(u) { return /^[a-z0-9_.-]{3,16}$/.test(u); }
+    async function ready() {
+      msg('...'); await lbInit();
+      if (!LB.db) { msg('الحسابات تشتغل بس في النسخة المنشورة وأنت داخل بحسابك'); return false; }
+      if (LB.can === false) { msg('حسابك للمشاهدة فقط. تحتاج صلاحية مساهم'); return false; }
+      return true;
+    }
+    if (save.acct) {
+      var pw0 = mkIn('password', 'كلمة المرور لحذف الحساب', 'current-password');
+      m = modal('الحساب', [txt('داخل بحساب: ' + save.acct.u), txt('تقدمك يتحفظ على السحابة تلقائياً.'), st,
+        dbtn('مزامنة الآن', function () { msg('...'); pushCloud(true).then(function (ok) { msg(ok ? 'تمت المزامنة' : 'تعذرت المزامنة'); }); }),
+        dbtn('تسجيل خروج', function () { save.acct = null; persist(); paintMenu(); m.remove(); toast('تم تسجيل الخروج'); }),
+        pw0,
+        dbtn('حذف الحساب نهائياً', async function () {
+          if (!pw0.value) { msg('اكتب كلمة المرور'); return; }
+          if (!(await ready())) return;
+          try {
+            var ref = LB.db.doc('accounts/' + save.acct.u), snap = await ref.get();
+            if (!snap.exists || (await pbkdf(pw0.value, snap.data().salt)) !== snap.data().hash) { msg('كلمة المرور غلط'); return; }
+            await ref.delete(); save.acct = null; persist(); paintMenu(); m.remove(); toast('انحذف الحساب');
+          } catch (e) { msg('تعذر الحذف'); }
+        }, true)]);
+      return;
+    }
+    var un = mkIn('text', 'اليوزر (حروف إنجليزية وأرقام)', 'username'), pw = mkIn('password', 'كلمة المرور', 'current-password');
+    async function doRegister() {
+      var u = norm(un.value), p = pw.value;
+      if (!okName(u)) { msg('اليوزر من 3 إلى 16 حرف إنجليزي أو رقم أو _ . -'); return; }
+      if (p.length < 6) { msg('كلمة المرور 6 أحرف على الأقل'); return; }
+      if (!(await ready())) return;
+      try {
+        var ref = LB.db.doc('accounts/' + u), snap = await ref.get();
+        if (snap.exists) { msg('اليوزر مأخوذ'); return; }
+        var salt = randSalt(), hash = await pbkdf(p, salt);
+        await ref.set({ salt: salt, hash: hash, save: cloudJson(), ts: Date.now() });
+        save.acct = { u: u, k: hash }; persist(); paintMenu(); m.remove(); toast('تم إنشاء الحساب');
+      } catch (e) { msg('تعذر إنشاء الحساب'); }
+    }
+    async function doLogin() {
+      var u = norm(un.value), p = pw.value;
+      if (!okName(u) || !p) { msg('اكتب اليوزر وكلمة المرور'); return; }
+      if (!(await ready())) return;
+      try {
+        var snap = await LB.db.doc('accounts/' + u).get(), d = snap.exists ? snap.data() : null;
+        if (!d || typeof d.salt !== 'string' || !/^[0-9a-f]+$/.test(d.salt) || (await pbkdf(p, d.salt)) !== d.hash) { msg('اليوزر أو كلمة المرور غلط'); return; }
+        if (adoptCloud(d.save, { u: u, k: d.hash })) { m.remove(); toast('تم تسجيل الدخول'); } else msg('الحفظ السحابي تالف');
+      } catch (e) { msg('تعذر تسجيل الدخول'); }
+    }
+    m = modal('الحساب', [un, pw, st,
+      dbtn('دخول', doLogin, true), dbtn('إنشاء حساب جديد', doRegister),
+      txt('لا تستخدم كلمة مرور تستخدمها في مكان ثاني. نظام الحسابات هنا بسيط، وما فيه استرجاع لكلمة المرور.'),
+      txt('الدخول يستبدل تقدمك الحالي في هذا الجهاز بحفظ الحساب. وإنشاء حساب جديد يحفظ تقدمك الحالي فيه.')]);
+  }
+  $('acctBtn').addEventListener('click', openAcct);
+  function applyA11y() {
+    var a = save.a11y, de = document.documentElement;
+    de.style.fontSize = ['', '112%', '125%'][a.font] || '';
+    document.body.classList.toggle('oh-r', a.hand === 1); document.body.classList.toggle('oh-l', a.hand === 2);
+    de.classList.toggle('calm', !!a.calm);
+  }
+  applyA11y();
+  function drawCbMark(o) {
+    ctx.save(); ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff';
+    if (o.t === 'coin' || o.t === 'pw' || o.t === 'box') { ctx.beginPath(); ctx.arc(o.x, o.y + o.h / 2, o.w / 2 + 5, 0, 7); ctx.stroke(); }
+    else { ctx.setLineDash([7, 5]); ctx.strokeRect(o.x - o.w / 2 - 3, o.y - 3, o.w + 6, o.h + 6); ctx.setLineDash([]); ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(o.x - o.w / 2 - 5, o.y - 5, o.w + 10, o.h + 10); }
+    ctx.restore();
+  }
+  function devPanel() {
+    var m, g = dbtn('', function () { devGod = !devGod; g.textContent = 'عدم الموت: ' + (devGod ? 'شغال' : 'مطفي'); });
+    g.textContent = 'عدم الموت: ' + (devGod ? 'شغال' : 'مطفي');
+    var nodes = [
+      txt('وضع المطوّر. الجولات اللي تستخدم فيه ما تتسجّل في رقمك القياسي.'),
+      dbtn('+1000 ذهب', function () { save.wallet += 1000; persist(); refreshWallet(); toast('+1000 ذهب'); }),
+      dbtn('فتح كل السكنات والمركبات', function () {
+        SKINS.forEach(function (k) { if (save.owned.indexOf(k.id) < 0) save.owned.push(k.id); });
+        VEHICLES.forEach(function (k) { if (save.ownedV.indexOf(k.id) < 0) save.ownedV.push(k.id); });
+        persist(); toast('انفتح كل شي');
+      }),
+      g
+    ];
+    [1000, 3000, 5000].forEach(function (mt) {
+      nodes.push(dbtn('ابدأ من ' + mt + ' متر', function () { devJump = mt; m.remove(); startGame('normal'); }));
+    });
+    m = modal('المطوّر', nodes);
+  }
+  function findSecret() {
+    if (save.ach.secret) { toast('لقيته من قبل، السراب معك'); return; }
+    save.ach.secret = true; save.wallet += 200;
+    if (save.owned.indexOf('secret') < 0) save.owned.push('secret');
+    save.skin = 'secret';
+    persist(); refreshWallet(); paintMenu(); SFX.life(); buzz(80);
+    modal('لقيت السر!', [
+      txt('قليل اللي يوصل هنا. هديتك: سكن «سراب» الحصري، و200 ذهب، وإنجاز مخفي.'),
+      txt('السكن ما ينباع في المتجر، ولا أحد غيرك يقدر يشتريه. لا تفضحه لأحد.')
+    ]);
+  }
+  var devH1 = document.querySelector('#screenMenu h1'), devT = null, devTaps = 0, devTapT = 0, devArmed = false;
+  devH1.addEventListener('pointerdown', function () {
+    var now = Date.now();
+    devTaps = (now - devTapT < 700) ? devTaps + 1 : 1;
+    devTapT = now;
+    devArmed = devTaps >= 7;
+    if (!devArmed) return;
+    devTaps = 0;
+    devT = setTimeout(function () { devArmed = false; findSecret(); }, 1000);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { devH1.addEventListener(ev, function () { clearTimeout(devT); }); });
+  function showCard(cv) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
+    var im = document.createElement('img'); im.src = cv.toDataURL('image/png'); im.style.cssText = 'max-width:100%;border-radius:12px';
+    var t = document.createElement('p'); t.textContent = 'اضغط على الصورة مطوّلاً عشان تحفظها'; t.style.cssText = 'color:#fff3df;margin:0';
+    var b = document.createElement('button'); b.className = 'btn small'; b.textContent = 'إغلاق'; b.onclick = function () { d.remove(); };
+    d.appendChild(im); d.appendChild(t); d.appendChild(b); document.body.appendChild(d);
+  }
+  function shareResult() {
+    var text = trS('وصلت') + ' ' + lastRunM + ' ' + trS('متر في لعبة تفادي الصخور! تقدر تكسر رقمي؟');
+    var cv = document.createElement('canvas'); cv.width = 600; cv.height = 340;
+    var c = cv.getContext('2d'), sk = skinById(save.skin), vh = vehById(save.vehicle), F = 'Lalezar, Tajawal, "Segoe UI", sans-serif';
+    try {
+      c.fillStyle = '#1b1410'; c.fillRect(0, 0, 600, 340);
+      c.fillStyle = '#26262e'; c.fillRect(380, 0, 220, 340);
+      c.fillStyle = '#f2b705'; c.fillRect(0, 0, 600, 8);
+      drawCarOn(c, 490, 90, vh.w * 1.5, vh.h * 1.5, sk, 0, 1, vh.id);
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#fff3df'; c.font = '34px ' + F; c.fillText(trS('تفادي الصخور'), 190, 50);
+      c.fillStyle = '#f2b705'; c.font = '90px ' + F; c.fillText(String(lastRunM), 190, 135);
+      c.fillStyle = '#bfa98c'; c.font = '28px ' + F; c.fillText(trS('متر'), 190, 200);
+      c.fillStyle = '#f2b705'; c.font = '44px sans-serif'; c.fillText('★★★'.slice(0, lastStars) + '☆☆☆'.slice(lastStars), 190, 255);
+      c.fillStyle = '#bfa98c'; c.font = '22px ' + F; c.fillText(trS('تقدر تكسر رقمي؟'), 190, 305);
+    } catch (e) {}
+    cv.toBlob(function (blob) {
+      var file = null;
+      try { file = new File([blob], 'rocks.png', { type: 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], text: text }).catch(function () { showCard(cv); });
+      else showCard(cv);
+    });
+  }
+
+  /* ---------- الرسم ---------- */
+  function rgb(a) { return 'rgb(' + Math.round(a[0]) + ',' + Math.round(a[1]) + ',' + Math.round(a[2]) + ')'; }
+  function drawWorld() {
+    ctx.fillStyle = rgb(gcur);
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rgb(scur);
+    for (var k = -1; k < 8; k++) {
+      var yy = k * 100 + (roadOffset * 0.83 % 100);
+      ctx.fillRect(4, yy, 18, 4);
+      ctx.fillRect(W - 24, yy + 46, 16, 4);
+    }
+    if (seaCur > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, seaCur);
+      ctx.fillStyle = '#2f86c4';
+      ctx.fillRect(0, 0, ROAD_L - 8, H);
+      ctx.fillStyle = '#6cbbe8';
+      for (var w = -1; w < 9; w++) {
+        var wy = w * 90 + (roadOffset * 0.5 % 90);
+        ctx.fillRect(3, wy, 14, 3); ctx.fillRect(8, wy + 40, 12, 3);
+      }
+      ctx.fillStyle = '#eadba8';
+      ctx.fillRect(ROAD_L - 14, 0, 8, H);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#26262e';
+    ctx.fillRect(ROAD_L, 0, ROAD_R - ROAD_L, H);
+    for (var s = -1; s < 12; s++) {
+      var sy = s * 60 + (roadOffset % 60);
+      ctx.fillStyle = (s % 2) ? '#f1ece2' : '#e0482f';
+      ctx.fillRect(ROAD_L - 6, sy, 6, 30);
+      ctx.fillRect(ROAD_R, sy, 6, 30);
+    }
+    ctx.fillStyle = '#e9e1cf';
+    for (var d = -1; d < 7; d++) {
+      var dy = d * 120 + roadOffset;
+      ctx.fillRect(ROAD_L + LANE_W - 2, dy, 4, 56);
+      ctx.fillRect(ROAD_L + LANE_W * 2 - 2, dy, 4, 56);
+    }
+    for (var p = -1; p < 7; p++) {
+      var py = p * 120 + roadOffset + 20;
+      if (seaCur < 0.5) { ctx.fillStyle = '#7a5a34'; ctx.fillRect(10, py, 6, 28); ctx.fillStyle = '#f2b705'; ctx.fillRect(10, py, 6, 8); }
+      ctx.fillStyle = '#7a5a34'; ctx.fillRect(W - 16, py + 60, 6, 28);
+      ctx.fillStyle = '#f2b705'; ctx.fillRect(W - 16, py + 60, 6, 8);
+    }
+    var tt = performance.now() / 1000;
+    for (var q = -1; q < 4; q++) {
+      var qy = q * 260 + (roadOffset * 0.83 % 260), hy = qy + 130;
+      if (seaCur < 0.5) { ctx.fillStyle = '#6b4a2b'; ctx.fillRect(12, qy + 8, 4, 22); ctx.fillStyle = '#2f9e44'; ctx.beginPath(); ctx.ellipse(10, qy + 8, 9, 4, -0.5, 0, 7); ctx.ellipse(18, qy + 8, 9, 4, 0.5, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#d9c7a0'; ctx.fillRect(W - 26, hy, 22, 18); ctx.fillStyle = '#8b5e34'; ctx.fillRect(W - 28, hy - 4, 26, 5);
+    }
+    ctx.strokeStyle = 'rgba(30,25,20,.7)'; ctx.lineWidth = 2;
+    for (var bi2 = 0; bi2 < 2; bi2++) {
+      var bx = ((tt * 35 + bi2 * 190) % (W + 60)) - 30, by = 110 + bi2 * 190 + Math.sin(tt * 3 + bi2) * 6, fl = Math.sin(tt * 12 + bi2) * 3;
+      ctx.beginPath(); ctx.moveTo(bx - 7, by - fl); ctx.lineTo(bx, by); ctx.lineTo(bx + 7, by - fl); ctx.stroke();
+    }
+  }
+  function drawRock(o) {
+    var x = o.x, y = o.y, w = o.w, h = o.h;
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    ctx.beginPath(); ctx.ellipse(x + 4, y + h - 2, w / 2, 9, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#8a8478';
+    ctx.beginPath();
+    ctx.moveTo(x - w / 2, y + h);
+    ctx.lineTo(x - w / 2 + 4, y + h * 0.4);
+    ctx.lineTo(x - w * 0.18, y + 2);
+    ctx.lineTo(x + w * 0.22, y + 6);
+    ctx.lineTo(x + w / 2 - 2, y + h * 0.45);
+    ctx.lineTo(x + w / 2, y + h);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#a8a294';
+    ctx.beginPath();
+    ctx.moveTo(x - w * 0.18, y + 2);
+    ctx.lineTo(x + w * 0.22, y + 6);
+    ctx.lineTo(x + w * 0.05, y + h * 0.5);
+    ctx.lineTo(x - w * 0.3, y + h * 0.45);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#625d54';
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.05, y + h * 0.5);
+    ctx.lineTo(x + w / 2 - 2, y + h * 0.45);
+    ctx.lineTo(x + w / 2, y + h);
+    ctx.lineTo(x - w * 0.1, y + h);
+    ctx.closePath(); ctx.fill();
+  }
+  function drawRoller(o) {
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    ctx.beginPath(); ctx.ellipse(o.x + 3, o.y + o.h - 2, 22, 7, 0, 0, 7); ctx.fill();
+    ctx.save();
+    ctx.translate(o.x, o.y + o.h / 2); ctx.rotate(o.ang);
+    ctx.fillStyle = '#8a8478'; ctx.beginPath(); ctx.arc(0, 0, 23, 0, 7); ctx.fill();
+    ctx.fillStyle = '#a8a294'; ctx.beginPath(); ctx.arc(-6, -7, 11, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#625d54'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(4, -2); ctx.lineTo(15, 8); ctx.moveTo(-14, 6); ctx.lineTo(-4, 14); ctx.stroke();
+    ctx.restore();
+  }
+  function drawBarrel(o) {
+    var x = o.x - o.w / 2, y = o.y, w = o.w, h = o.h;
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    ctx.beginPath(); ctx.ellipse(o.x + 3, y + h - 1, w / 2 + 2, 7, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#d9541e';
+    rr(ctx, x, y, w, h, 8); ctx.fill();
+    ctx.fillStyle = '#f1ece2';
+    ctx.fillRect(x, y + 14, w, 9);
+    ctx.fillRect(x, y + 36, w, 9);
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    ctx.fillRect(x + 6, y + 3, 6, h - 6);
+  }
+  function drawCamel(o) {
+    var x = o.x, y = o.y, h = o.h;
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    ctx.beginPath(); ctx.ellipse(x + 5, y + h * 0.5, 26, 40, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#7d5530';
+    [[-20, 14], [18, 14], [-20, 52], [18, 52]].forEach(function (l) { ctx.fillRect(x + l[0] - 3, y + l[1], 6, 24); });
+    ctx.fillStyle = '#b07d45';
+    ctx.beginPath(); ctx.ellipse(x, y + 38, 22, 36, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#9a6a38';
+    ctx.beginPath(); ctx.arc(x, y + 30, 12, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y + 52, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = '#b07d45';
+    ctx.beginPath(); ctx.ellipse(x, y + 78, 10, 14, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#7d5530';
+    ctx.fillRect(x - 8, y + 86, 16, 4);
+  }
+  function drawOncoming(o) {
+    ctx.save();
+    ctx.translate(o.x, o.y + o.h / 2); ctx.rotate(Math.PI);
+    drawCarOn(ctx, 0, -o.h / 2, o.w, o.h, ONC_SKIN, 0, 1, 'car');
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,244,200,.35)';
+    ctx.beginPath(); ctx.arc(o.x - 14, o.y + o.h + 4, 9, 0, 7); ctx.arc(o.x + 14, o.y + o.h + 4, 9, 0, 7); ctx.fill();
+  }
+  function drawSand(o) {
+    var x = o.x, y = o.y + o.h / 2;
+    ctx.fillStyle = 'rgba(217,165,102,.7)';
+    ctx.beginPath(); ctx.ellipse(x, y, o.w / 2, o.h / 2, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(160,110,50,.6)'; ctx.lineWidth = 2;
+    for (var i = -1; i <= 1; i++) {
+      ctx.beginPath(); ctx.ellipse(x, y + i * 14, o.w / 2 - 14, 6, 0, 0, Math.PI); ctx.stroke();
+    }
+  }
+  function drawCoin(o) {
+    if (ql >= 2) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.95; ctx.drawImage(GLOW_Y, o.x - 40, o.y - 25, 80, 80); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    ctx.fillStyle = '#a97c00';
+    ctx.beginPath(); ctx.arc(o.x, o.y + 17, 15, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f2b705';
+    ctx.beginPath(); ctx.arc(o.x, o.y + 15, 15, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#fbe08a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(o.x, o.y + 15, 9, 0, 7); ctx.stroke();
+  }
+  function drawBoss(o) {
+    var x = o.x - o.w / 2, y = o.y;
+    ctx.fillStyle = '#3a2b20'; rr(ctx, x, y, o.w, o.h, 10); ctx.fill();
+    ctx.fillStyle = '#e0482f'; ctx.fillRect(x + 8, y + 8, o.w - 16, 22);
+    ctx.fillStyle = '#1d2b3a'; ctx.fillRect(x + 16, y + 14, o.w - 32, 10);
+    ctx.fillStyle = '#111';
+    ctx.fillRect(x - 4, y + 14, 6, 30); ctx.fillRect(x + o.w - 2, y + 14, 6, 30); ctx.fillRect(x - 4, y + o.h - 44, 6, 30); ctx.fillRect(x + o.w - 2, y + o.h - 44, 6, 30);
+  }
+  function drawBox(o) {
+    var p = 1 + Math.sin(performance.now() / 200) * 0.07;
+    ctx.save(); ctx.translate(o.x, o.y + 18); ctx.scale(p, p);
+    ctx.fillStyle = '#e0482f'; ctx.fillRect(-16, -14, 32, 28);
+    ctx.fillStyle = '#f2b705'; ctx.fillRect(-3, -14, 6, 28); ctx.fillRect(-16, -3, 32, 6);
+    ctx.restore();
+  }
+  function drawPower(o) {
+    if (ql >= 2) { var gk = PW[o.kind].color; if (!GL[gk]) GL[gk] = mkGlow(gk, 30); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.85; ctx.drawImage(GL[gk], o.x - 40, o.y - 23, 80, 80); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    var cx = o.x, cy = o.y + 17, col = PW[o.kind].color;
+    var pulse = 1 + Math.sin(performance.now() / 160) * 0.08;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.scale(pulse, pulse);
+    ctx.fillStyle = 'rgba(27,20,16,.85)';
+    ctx.beginPath(); ctx.arc(0, 0, 18, 0, 7); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, 16, 0, 7); ctx.stroke();
+    ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    if (o.kind === 'double' || o.kind === 'x5') {
+      ctx.font = 'bold 17px Tajawal, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.kind === 'x5' ? '×5' : '×2', 0, 1);
+    } else if (o.kind === 'slow') {
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-6, -7); ctx.lineTo(0, -1); ctx.lineTo(6, -7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-6, 1); ctx.lineTo(0, 7); ctx.lineTo(6, 1); ctx.stroke();
+    } else if (o.kind === 'bomb') {
+      ctx.beginPath(); ctx.arc(0, 2, 7, 0, 7); ctx.fill(); ctx.fillRect(-1, -10, 3, 5);
+    } else if (o.kind === 'heart') {
+      ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♥', 0, 1);
+    } else if (o.kind === 'turbo') {
+      ctx.beginPath(); ctx.moveTo(3, -10); ctx.lineTo(-5, 2); ctx.lineTo(0, 2); ctx.lineTo(-3, 10); ctx.lineTo(6, -3); ctx.lineTo(1, -3); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI); ctx.stroke();
+      ctx.fillStyle = '#fff3df';
+      ctx.fillRect(-10, -9, 6, 8); ctx.fillRect(4, -9, 6, 8);
+    }
+    ctx.restore();
+  }
+  function drawBanner() {
+    var a = Math.min(1, bannerT, (2.6 - bannerT) * 4);
+    if (a <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(27,20,16,.8)';
+    rr(ctx, W / 2 - 120, 70, 240, bannerSub ? 84 : 56, 14); ctx.fill();
+    ctx.fillStyle = '#fff3df';
+    ctx.font = '28px Lalezar, Tajawal, "Segoe UI", sans-serif';
+    ctx.fillText(bannerMain, W / 2, 98);
+    if (bannerSub) {
+      ctx.fillStyle = '#f2b705';
+      ctx.font = '24px Lalezar, Tajawal, "Segoe UI", sans-serif';
+      ctx.fillText(bannerSub, W / 2, 132);
+    }
+    ctx.restore();
+  }
+  function drawCountdown() {
+    ctx.fillStyle = 'rgba(27,20,16,.45)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#f2b705';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '150px Lalezar, Tajawal, "Segoe UI", sans-serif';
+    ctx.fillText(String(Math.max(1, Math.ceil(cdT))), W / 2, H / 2 - 40);
+  }
+  function draw() {
+    if (current !== 'game' || !skin) return;
+    ctx.save();
+    if (shake > 0 && !save.a11y.calm) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+    drawWorld();
+    obstacles.forEach(function (o) { if (o.t === 'sand') drawSand(o); });
+    parts.forEach(function (p) {
+      ctx.globalAlpha = Math.max(0, p.life / p.max) * 0.55;
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    obstacles.forEach(function (o) {
+      if (o.t === 'rock') drawRock(o);
+      else if (o.t === 'barrel') drawBarrel(o);
+      else if (o.t === 'camel') drawCamel(o);
+      else if (o.t === 'oncoming') drawOncoming(o);
+      else if (o.t === 'roller') drawRoller(o);
+      else if (o.t === 'coin') drawCoin(o);
+      else if (o.t === 'pw') drawPower(o);
+      else if (o.t === 'box') drawBox(o);
+      else if (o.t === 'boss') drawBoss(o);
+      if (save.a11y.cb) drawCbMark(o);
+    });
+    if (tint[3] > 0.01) {
+      ctx.fillStyle = 'rgba(' + Math.round(tint[0]) + ',' + Math.round(tint[1]) + ',' + Math.round(tint[2]) + ',' + tint[3].toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (ql >= 1 && (zoneI === 5 || zoneI === 6)) {
+      var te = performance.now(), fi2;
+      if (zoneI === 5) {
+        ctx.strokeStyle = 'rgba(235,200,140,.5)'; ctx.lineWidth = 2; ctx.beginPath();
+        for (fi2 = 0; fi2 < 24; fi2++) {
+          var sx = W + 40 - ((te * 0.75 + fi2 * 83) % (W + 140)), sy = (fi2 * 53) % H;
+          ctx.moveTo(sx, sy); ctx.lineTo(sx - 48, sy + 7);
+        }
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(215,222,230,.16)';
+        for (fi2 = 0; fi2 < 3; fi2++) ctx.fillRect(0, ((te * 0.03 + fi2 * 230) % (H + 220)) - 110, W, 120);
+      }
+    }
+    if (tint[3] > 0.25) {
+      var la = (tint[3] - 0.2) * 0.5;
+      var gr = ctx.createLinearGradient(0, car.y, 0, car.y - 260);
+      gr.addColorStop(0, 'rgba(255,244,200,' + la.toFixed(3) + ')');
+      gr.addColorStop(1, 'rgba(255,244,200,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.moveTo(carX - 14, car.y + 6); ctx.lineTo(carX + 14, car.y + 6);
+      ctx.lineTo(carX + 80, car.y - 260); ctx.lineTo(carX - 80, car.y - 260);
+      ctx.closePath(); ctx.fill();
+    }
+    var tilt = (laneX(targetLane) - carX) / 100 * 0.12;
+    var blink = invuln > 0 && Math.floor(invuln * 12) % 2 === 0;
+    smoke.forEach(function (p) { var k = p.t / 0.9; ctx.fillStyle = 'rgba(70,70,76,' + (0.5 * (1 - k)).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 5 + k * 12, 0, 7); ctx.fill(); });
+    if (ql >= 2 && tint && tint[3] > 0.25 && state !== 'crashed') { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(0.95, tint[3] * 1.8); ctx.drawImage(GLOW_W, carX - 115, car.y - 160, 230, 230); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    if (state !== 'crashed') { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(carX, car.y + car.h / 2 + 5, car.w * 0.62, car.h * 0.52, 0, 0, 7); ctx.fill(); }
+    if (state !== 'crashed' || cleanEnd || crashT < 0.15) drawCarOn(ctx, carX, car.y, car.w, car.h, skin, tilt, blink ? 0.4 : 1, veh.id);
+    if (shields > 0) {
+      ctx.fillStyle = 'rgba(111,211,255,.16)';
+      ctx.strokeStyle = 'rgba(111,211,255,.9)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(carX, car.y + car.h / 2, car.h / 2 + 20, 0, 7); ctx.fill(); ctx.stroke();
+    }
+    if (flash > 0) {
+      ctx.fillStyle = 'rgba(' + flashColor + ',' + (flash * (save.a11y.calm ? 0.3 : 1.6)) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (state === 'crashed' && !cleanEnd) {
+      ctx.fillStyle = 'rgba(224,72,47,' + Math.max(0, 0.45 - crashT) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (ql >= 2 && speed > 440 && !save.a11y.calm) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.lineWidth = 3; var sl = performance.now(); ctx.beginPath();
+      for (var li = 0; li < 14; li++) { var lx = ROAD_L + (li * 47 + 20) % (ROAD_R - ROAD_L), ly = ((sl * 0.9 + li * 131) % (H + 80)) - 40; ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + 52); }
+      ctx.stroke();
+    }
+    if (ql >= 1 && BIOMES[zoneI].rain) {
+      ctx.strokeStyle = 'rgba(190,210,235,0.45)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      var rt = performance.now();
+      for (var ri = 0; ri < 45; ri++) { var rx = (ri * 53) % W, ry = ((rt * 0.9 + ri * 97) % (H + 60)) - 30; ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 16); }
+      ctx.stroke();
+    }
+    if (state === 'playing' && comboMult() > 1) { ctx.fillStyle = '#ffd54a'; ctx.font = 'bold 20px Tajawal, "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(trS('كومبو') + ' ×' + comboMult(), W / 2, 60); }
+    if (state === 'playing') { var tp = (meters() % 500) / 500; ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(0, 0, W, 4); ctx.fillStyle = tp > 0.85 ? '#e0482f' : '#f2b705'; ctx.fillRect(0, 0, W * tp, 4); }
+    if (ql >= 1 && state === 'playing') {
+      drawGauge(40, H - 38, 26, Math.min(1, speed / 1100), 'km/h', String(Math.round(speed * 0.3)));
+      var gear = Math.min(5, 1 + Math.floor(speed / 190));
+      drawGauge(W - 40, H - 38, 26, (speed % 190) / 190 * 0.7 + 0.25, 'RPM', 'G' + gear);
+    }
+    if (ql >= 1) ctx.drawImage(VIG, 0, 0, W, H);
+    if (tunnelT > 0) {
+      var ta = Math.sin(Math.PI * (1 - tunnelT / 3.2));
+      ctx.fillStyle = 'rgba(0,0,0,' + (0.6 * ta).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(242,183,5,' + (0.9 * ta).toFixed(3) + ')';
+      for (var ti = 0; ti < 8; ti++) { var ty = (roadOffset + ti * 80) % H; ctx.fillRect(ROAD_L - 8, ty, 5, 18); ctx.fillRect(ROAD_R + 3, ty, 5, 18); }
+    }
+    if (challenge && (state === 'playing' || state === 'countdown')) {
+      var mt = mode === 'rush' ? Math.ceil(Math.max(0, rushT)) + ' ث' : mode === 'time' ? timeT.toFixed(1) + ' ث / 1000 م' : mode === 'goal' ? GOALS[goalI].t + (goalDone ? ' ✓' : '') : mode === 'duo' ? 'اللاعب ' + (duoS.length + 1) : '';
+      if (mt) { ctx.fillStyle = '#fff3df'; ctx.font = 'bold 22px Tajawal, "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(mt, W / 2, 24); }
+    }
+    floats.forEach(function (f) {
+      ctx.globalAlpha = Math.max(0, 1 - f.t / 0.7); ctx.fillStyle = '#f2b705'; ctx.font = 'bold 22px Tajawal, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(f.s, f.x, f.y - f.t * 60);
+    });
+    ctx.globalAlpha = 1;
+    drawBanner();
+    if (state === 'countdown') drawCountdown();
+    ctx.restore();
+  }
+
+  var last = 0;
+  function loop(t) {
+    var dt = Math.min(0.05, (t - last) / 1000 || 0);
+    last = t;
+    if (current === 'game' && state === 'playing') {
+      fAcc += dt; fN++;
+      if (fN >= 90) {
+        if (save.qual === 0 && fAcc / fN > 0.026 && ql > 0) { fBad++; if (fBad >= 2) { ql--; fBad = 0; resize(); } } else fBad = 0;
+        fAcc = 0; fN = 0;
+      }
+    }
+    if (current === 'game') { update(dt); draw(); }
+    requestAnimationFrame(loop);
+  }
+
+  /* ================= التيتوريال ================= */
+  var TUT_FONT = 'Lalezar, Tajawal, "Segoe UI", sans-serif';
+  var TUT = [
+    { t: 'حرّك المركبة',
+      d: 'اضغط على يمين الشاشة أو يسارها، أو اسحب بإصبعك. تقدر تستخدم الأزرار اللي تحت. في الكمبيوتر استخدم الأسهم.',
+      draw: function (c) {
+        c.fillStyle = '#e9e1cf';
+        c.fillRect(79, 0, 3, 120); c.fillRect(159, 0, 3, 120);
+        drawCarOn(c, 120, 16, 50, 88, skinById(save.skin), 0, 1, 'car');
+        c.fillStyle = '#f2b705'; c.font = '34px ' + TUT_FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('◀', 36, 60); c.fillText('▶', 204, 60);
+      } },
+    { t: 'تجنّب العقبات',
+      d: 'الصخور والبراميل والجمال تنهي جولتك إذا خبطتها. غيّر مسارك بدري قبل ما توصل لها.',
+      draw: function () {
+        drawRock({ x: 50, y: 32, w: 66, h: 56 });
+        drawBarrel({ x: 120, y: 30, w: 44, h: 58 });
+        drawCamel({ x: 190, y: 15, w: 56, h: 90 });
+      } },
+    { t: 'اجمع الذهب',
+      d: 'الذهب يزيد نقاطك، وتشتري فيه سكنات ومركبات وترقيات من المتجر. تكسب ذهب في كل جولة حتى لو خسرت.',
+      draw: function () {
+        drawCoin({ x: 60, y: 45 }); drawCoin({ x: 120, y: 45 }); drawCoin({ x: 180, y: 45 });
+      } },
+    { t: 'انتبه من الحواف',
+      d: 'لو خرجت من أول مسار أو آخر مسار وخبطت الحافة، تنتهي الجولة.',
+      draw: function (c) {
+        c.fillStyle = '#d9a566'; c.fillRect(0, 0, 30, 120);
+        for (var i = 0; i < 4; i++) { c.fillStyle = (i % 2) ? '#f1ece2' : '#e0482f'; c.fillRect(24, i * 30, 6, 30); }
+        drawCarOn(c, 72, 16, 50, 88, skinById(save.skin), -0.12, 1, 'car');
+        c.fillStyle = '#e0482f'; c.font = '30px ' + TUT_FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('✕', 14, 60);
+      } },
+    { t: 'الأعمار',
+      d: 'كل 1000 متر تاخذ عمر إضافي، والحد الأقصى 5. العمر ينقذك من عقبة أو خبطة حافة. ترقية الدرع تعطيك أعمار من أول الجولة.',
+      draw: function (c) {
+        c.fillStyle = 'rgba(111,211,255,.16)'; c.strokeStyle = 'rgba(111,211,255,.9)'; c.lineWidth = 3;
+        c.beginPath(); c.arc(90, 60, 54, 0, 7); c.fill(); c.stroke();
+        drawCarOn(c, 90, 16, 50, 88, skinById(save.skin), 0, 1, 'car');
+        c.fillStyle = '#f2b705'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.font = '46px ' + TUT_FONT; c.fillText('+1', 190, 46);
+        c.font = '28px ' + TUT_FONT; c.fillText('عمر', 190, 86);
+      } },
+    { t: 'التعزيزات والرمل',
+      d: 'ذهب ×2 يضاعف الذهب، والتباطؤ يهدّي الطريق، والمغناطيس يسحب الذهب. والاندفاع يكسر العقبات لثواني، وصندوق المفاجآت فيه جائزة عشوائية.',
+      draw: function () {
+        drawPower({ t: 'pw', kind: 'turbo', x: 200, y: 43 });
+        drawBox({ x: 256, y: 42 });
+        drawPower({ t: 'pw', kind: 'double', x: 32, y: 43 });
+        drawPower({ t: 'pw', kind: 'slow', x: 88, y: 43 });
+        drawPower({ t: 'pw', kind: 'magnet', x: 144, y: 43 });
+      } }
+  ];
+  var tutI = 0, tutFirst = false;
+
+  function paintTut(cv, fn) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    cv.width = Math.round(240 * dpr); cv.height = Math.round(120 * dpr);
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#26262e'; c.fillRect(0, 0, 240, 120);
+    var saved = ctx;
+    ctx = c;
+    try { fn(c); } finally { ctx = saved; }
+  }
+  function renderTut() {
+    var s = TUT[tutI], h = '';
+    $('tutStep').textContent = (tutI + 1) + ' / ' + TUT.length;
+    $('tutTitle').textContent = s.t;
+    $('tutText').textContent = s.d;
+    paintTut($('tutArt'), s.draw);
+    for (var i = 0; i < TUT.length; i++) h += '<i class="dot' + (i === tutI ? ' on' : '') + '"></i>';
+    $('tutDots').innerHTML = h;
+    $('tutPrev').hidden = tutI === 0;
+    var last = tutI === TUT.length - 1;
+    $('tutNext').textContent = last ? (tutFirst ? 'ابدأ اللعب' : 'تمام') : 'التالي';
+    $('tutSkip').hidden = last;
+  }
+  function openTut(first) {
+    tutFirst = first; tutI = 0;
+    show('tut');
+    renderTut();
+  }
+  function closeTut() {
+    if (!save.tutDone) { save.tutDone = true; persist(); }
+    if (tutFirst) startGame(); else show('menu');
+  }
+  $('tutNext').addEventListener('click', function () {
+    if (tutI >= TUT.length - 1) { closeTut(); return; }
+    tutI++; renderTut();
+  });
+  $('tutPrev').addEventListener('click', function () { if (tutI > 0) { tutI--; renderTut(); } });
+  $('tutSkip').addEventListener('click', closeTut);
+  $('howBtn').addEventListener('click', function () { openTut(false); });
+
+  /* ================= التحكم ================= */
+  var startX = null, swiped = false;
+  canvas.addEventListener('pointerdown', function (e) {
+    startX = e.clientX; swiped = false;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (startX === null || swiped) return;
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > [54, 36, 22][save.sens]) { swiped = true; move(dx > 0 ? 1 : -1); }
+  });
+  canvas.addEventListener('pointerup', function (e) {
+    if (startX !== null && !swiped) {
+      var r = canvas.getBoundingClientRect();
+      move(e.clientX < r.left + r.width / 2 ? -1 : 1);
+    }
+    startX = null;
+  });
+  canvas.addEventListener('pointercancel', function () { startX = null; });
+  $('padL').addEventListener('click', function () { move(-1); });
+  $('padR').addEventListener('click', function () { move(1); });
+
+  $('playBtn').addEventListener('click', function () {
+    if (save.tutDone) startGame('normal'); else openTut(true);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.vibBtn'), function (b) {
+    b.addEventListener('click', function () { save.haptic = (save.haptic === false); persist(); muteLabels(); if (save.haptic) buzz(40); });
+  });
+  $('shopBtn').addEventListener('click', function () { show('shop'); });
+  $('lbBtn').addEventListener('click', function () { show('lb'); });
+  $('achBtn').addEventListener('click', function () { show('ach'); });
+  $('backBtn').addEventListener('click', function () { show('menu'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.lbBack'), function (b) {
+    b.addEventListener('click', function () { show('menu'); });
+  });
+  $('pauseBtn').addEventListener('click', pauseGame);
+  $('resumeBtn').addEventListener('click', resumeGame);
+  $('pauseMenuBtn').addEventListener('click', function () { leaveGame('menu'); });
+  $('againBtn').addEventListener('click', startGame);
+  $('ovShare').addEventListener('click', shareResult);
+  $('ovShopBtn').addEventListener('click', function () { leaveGame('shop'); });
+  $('ovMenuBtn').addEventListener('click', function () { leaveGame('menu'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.muteBtn'), function (b) {
+    b.addEventListener('click', function () {
+      save.mute = !save.mute; persist(); muteLabels();
+      if (!save.mute) { audio(); SFX.coin(); }
+    });
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.target && e.target.tagName === 'INPUT') return;
+    var k = e.key;
+    if (current !== 'game') return;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') { move(-1); e.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') { move(1); e.preventDefault(); }
+    else if (k === 'Escape' || k === 'p' || k === 'P') {
+      if (state === 'playing') pauseGame(); else if (state === 'paused') resumeGame();
+    }
+    else if (k === 'Enter' && state === 'over' && document.activeElement.tagName !== 'BUTTON') { startGame(); e.preventDefault(); }
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pauseGame(); });
+  window.addEventListener('resize', resize);
+
+  show('menu');
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
